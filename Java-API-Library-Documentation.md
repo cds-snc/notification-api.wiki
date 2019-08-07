@@ -1,8 +1,10 @@
 # Java client documentation
 
-This documentation is for developers interested in using the GOV.UK Notify Java client to send emails, text messages or letters.
+This documentation is for developers interested in using the CDS-SNC notification Java library to send emails or text messages.
 
-We recommend that you use this client library rather than use the [GOV.UK Notify API](https://github.com/alphagov/notifications-api) directly, as there is no documentation for using the API in this way.
+The CDS-SNC Notification system is built on work done by GOV.UK of [Notify](https://www.notifications.service.gov.uk/)
+
+We recommend that you use this client library rather than use the [API](https://github.com/cds-snc/notification-api) directly, as there is no documentation for using the API in this way.
 
 # Set up the client
 
@@ -27,11 +29,11 @@ NotificationClient client = new NotificationClient(apiKey, apiEndpoint);
 ```
 **Note: Leaving a `/`at the end of your apiEndpoint will cause a `template missing required fields` error**
 
-To get an API key, [sign in to GOV.UK Notify](https://www.notifications.service.gov.uk/) and go to the __API integration__ page. You can find more information in the [API keys](#api-keys) section of the documentation.
+To get an API key, [sign in](https://notification.cdssandbox.xyz/) and go to the __API integration__ page. You can find more information in the [API keys](#api-keys) section of the documentation.
 
 # Send a message
 
-You can use GOV.UK Notify to send text messages, emails and letters.
+You can use the system to send text messages or emails.
 
 ## Send a text message
 
@@ -51,7 +53,7 @@ SendSmsResponse response = client.sendSms(
 
 #### templateId (required)
 
-Sign in to [GOV.UK Notify](https://www.notifications.service.gov.uk/) and go to the __Templates__ page to find the template ID.
+[Sign in](https://www.notifications.service.gov.uk/) and go to the __Templates__ page to find the template ID.
 
 ```
 String templateId="f33517ff-2a88-4f6e-b855-c550268ce08a";
@@ -59,10 +61,10 @@ String templateId="f33517ff-2a88-4f6e-b855-c550268ce08a";
 
 #### phoneNumber (required)
 
-The phone number of the recipient of the text message. This number can be a UK or international number.
+The phone number of the recipient of the text message. This number can be a Canadian or international number.
 
 ```
-String phoneNumber="+447900900123";
+String phoneNumber="555-555-5555";
 ```
 
 #### personalisation (required)
@@ -72,7 +74,7 @@ If a template has placeholder fields for personalised information such as name o
 ```java
 Map<String, Object> personalisation = new HashMap<>();
 personalisation.put("first_name", "Amala");
-personalisation.put("application_date", "2018-01-01");
+personalisation.put("application_date", "2019-01-01");
 personalisation.put("list", listOfItems); // Will appear as a comma separated list in the message
 ```
 
@@ -90,7 +92,7 @@ String reference='STRING';
 
 A unique identifier of the sender of the text message notification. To find this information, go to the __Text Message sender__ settings screen:
 
-1. Sign in to your GOV.UK Notify account.
+1. Sign in to your account.
 1. Go to __Settings__.
 1. If you need to change to another service, select __Switch service__ in the top right corner of the screen and select the correct one.
 1. Go to the __Text Messages__ section and select __Manage__ on the __Text Message sender__ row.
@@ -132,7 +134,7 @@ If the request is not successful, the client returns a `NotificationClientExcept
 |httpResult|Message|How to fix|
 |:---|:---|:---|
 |`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient using a team-only API key"`<br>`]}`|Use the correct type of [API key](#api-keys)|
-|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient when service is in trial mode - see https://www.notifications.service.gov.uk/trial-mode"`<br>`}]`|Your service cannot send this notification in [trial mode](https://www.notifications.service.gov.uk/features/using-notify#trial-mode)|
+|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient when service is in trial mode"`<br>`}]`|Your service cannot send this notification in [trial mode](https://www.notifications.service.gov.uk/features/using-notify#trial-mode)|
 |`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Check your system clock|
 |`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Use the correct API key. Refer to [API keys](#api-keys) for more information|
 |`429`|`[{`<br>`"error": "RateLimitError",`<br>`"message": "Exceeded rate limit for key type TEAM/TEST/LIVE of 3000 requests per 60 seconds"`<br>`}]`|Refer to [API rate limits](#api-rate-limits) for more information|
@@ -158,7 +160,7 @@ SendEmailResponse response = client.sendEmail(
 
 #### templateId (required)
 
-Sign in to [GOV.UK Notify](https://www.notifications.service.gov.uk/) and go to the __Templates__ page to find the template ID.
+[Sign in](https://notification.cdssandbox.xyz/) and go to the __Templates__ page to find the template ID.
 
 ```
 String templateId="f33517ff-2a88-4f6e-b855-c550268ce08a";
@@ -197,7 +199,7 @@ String reference='STRING';
 
 This is an email reply-to address specified by you to receive replies from your users. Your service cannot go live until you set up at least one of these email addresses. To set up:
 
-1. Sign into your GOV.UK Notify account.
+1. Sign into your [account](https://notification.cdssandbox.xyz/).
 1. Go to __Settings__.
 1. If you need to change to another service, select __Switch service__ in the top right corner of the screen and select the correct one.
 1. Go to the __Email__ section and select __Manage__ on the __Email reply-to addresses__ row.
@@ -242,13 +244,13 @@ If the request is not successful, the client returns a `NotificationClientExcept
 
 Send files without the need for email attachments.
 
-This is an invitation-only feature. [Contact the GOV.UK Notify team](https://www.notifications.service.gov.uk/support/ask-question-give-feedback) to enable this function for your service.
+This is an invitation-only feature. [Contact the GOV.UK Notify team](https://notification.cdssandbox.xyz/support/ask-question-give-feedback) to enable this function for your service.
 
 To send a file by email, add a placeholder field to the template then upload a file. The placeholder field will contain a secure link to download the file.
 
 #### Add a placeholder field to the template
 
-1. Sign in to [GOV.UK Notify](https://www.notifications.service.gov.uk/).
+1. [Sign in](https://notification.cdssandbox.xyz/).
 1. Go to the __Templates__ page and select the relevant email template.
 1. Add a placeholder field to the email template using double brackets. For example:
 
@@ -296,204 +298,6 @@ If the request is not successful, the client returns an `HTTPError` containing t
 |`500`|`[{`<br>`"error": "Exception",`<br>`"message": "Internal server error"`<br>`}]`|Notify was unable to process the request, resend your notification.|
 |`N\A`|`Document is larger than 2MB`|`Document is larger than 2MB`|
 
-## Send a letter
-
-When your service first signs up to GOV.UK Notify, you’ll start in trial mode. You can only send letters in live mode. You must ask GOV.UK Notify to make your service live.
-
-1. Sign in to [GOV.UK Notify](https://www.notifications.service.gov.uk/).
-1. Select __Using Notify__.
-1. Select __requesting to go live__.
-
-### Method
-
-```java
-SendLetterResponse response = client.sendLetter(
-    templateId,
-    personalisation,
-    reference
-);
-```
-
-### Arguments
-
-#### templateId (required)
-
-Sign in to [GOV.UK Notify](https://www.notifications.service.gov.uk/) and go to the __Templates__ page to find the template ID.
-
-```
-String templateId = "f33517ff-2a88-4f6e-b855-c550268ce08a";
-```
-
-#### personalisation (required)
-
-The personalisation argument always contains the following parameters for the letter recipient's address:
-
-- `address_line_1`
-- `address_line_2`
-- `postcode`
-
-Any other placeholder fields included in the letter template also count as required parameters. You must provide their values in a map. For example:
-
-```java
-Map<String, Object> personalisation = new HashMap<>();
-personalisation.put("address_line_1", "The Occupier"); // mandatory address field
-personalisation.put("address_line_2", "Flat 2"); // mandatory address field
-personalisation.put("postcode", "SW14 6BH"); // mandatory address field
-personalisation.put("first_name", "Amala"); // field from template
-personalisation.put("application_date", "2018-01-01"); // field from template
-personalisation.put("list", listOfItems); // Will appear as a bulleted list in the message
-```
-
-If a template does not have any placeholder fields for personalised information, you must pass in an empty map or `null`.
-
-#### personalisation (optional)
-
-The following parameters in the letter recipient's address are optional:
-
-```java
-personalisation.put("address_line_3", "123 High Street"); // optional address field
-personalisation.put("address_line_4", "Richmond upon Thames"); // optional address field
-personalisation.put("address_line_5", "London"); // optional address field
-personalisation.put("address_line_6", "Middlesex"); // optional address field
-```
-
-#### reference (required)
-
-A unique identifier you create. This reference identifies a single unique notification or a batch of notifications. It must not contain any personal information such as name or postal address. If you do not have a reference, you must pass in an empty string or `null`.
-
-```
-String reference='STRING';
-```
-
-### Response
-
-If the request to the client is successful, the client returns a `SendLetterResponse`:
-
-```java
-UUID notificationId;
-Optional<String> reference;
-UUID templateId;
-int templateVersion;
-String templateUri;
-String body;
-String subject;
-```
-
-### Error codes
-
-If the request is not successful, the client returns a `NotificationClientException` containing the relevant error code:
-
-|httpResult|Message|How to fix|
-|:--- |:---|:---|
-|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Cannot send letters with a team api key"`<br>`]}`|Use the correct type of [API key](#api-keys)|
-|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Cannot send letters when service is in trial mode - see https://www.notifications.service.gov.uk/trial-mode"`<br>`}]`|Your service cannot send this notification in [trial mode](https://www.notifications.service.gov.uk/features/using-notify#trial-mode)|
-|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "personalisation address_line_1 is a required property"`<br>`}]`|Ensure that your template has a field for the first line of the address, refer to [personalisation](#send-a-letter-arguments-personalisation-required) for more information|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Check your system clock|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Use the correct API key. Refer to [API keys](#api-keys) for more information|
-|`429`|`[{`<br>`"error": "RateLimitError",`<br>`"message": "Exceeded rate limit for key type TEAM/TEST/LIVE of 3000 requests per 60 seconds"`<br>`}]`|Refer to [API rate limits](#api-rate-limits) for more information|
-|`429`|`[{`<br>`"error": "TooManyRequestsError",`<br>`"message": "Exceeded send limits (LIMIT NUMBER) for today"`<br>`}]`|Refer to [service limits](#service-limits) for the limit number|
-|`500`|`[{`<br>`"error": "Exception",`<br>`"message": "Internal server error"`<br>`}]`|Notify was unable to process the request, resend your notification|
-
-
-## Send a precompiled letter
-
-### Method
-
-```java
-LetterResponse response = client.sendPrecompiledLetter(
-    reference,
-    precompiledPDFAsFile
-    );
-```
-
-```java
-LetterResponse response = client.sendPrecompiledLetterWithInputStream(
-    reference,
-    precompiledPDFAsInputStream
-    );
-```
-```java
-LetterResponse response = client.sendPrecompiledLetter(
-    reference,
-    precompiledPDFAsFile,
-    postage
-    );
-```
-
-```java
-LetterResponse response = client.sendPrecompiledLetterWithInputStream(
-    reference,
-    precompiledPDFAsInputStream,
-    postage
-    );
-```
-
-### Arguments
-
-#### reference (required)
-
-A unique identifier you create. This reference identifies a single unique notification or a batch of notifications. It must not contain any personal information such as name or postal address.
-
-```
-String reference="STRING";
-```
-
-#### precompiledPDFAsFile (required for the sendPrecompiledLetter method)
-
-The precompiled letter must be a PDF file which meets [the GOV.UK Notify PDF letter specification](https://docs.notifications.service.gov.uk/documentation/images/notify-pdf-letter-spec-v2.3.pdf). 
-
-This argument adds the precompiled letter PDF file to a Java file object. The method sends this Java file object to GOV.UK Notify.
-
-```java
-File precompiledPDF = new File("<PDF file path>");
-```
-
-#### precompiledPDFAsInputStream (required for the sendPrecompiledLetterWithInputStream method)
-
-The precompiled letter must be an InputStream. This argument adds the precompiled letter PDF content to a Java InputStream object. The method sends this InputStream to GOV.UK Notify.
-
-```java
-InputStream precompiledPDFAsInputStream = new FileInputStream(pdfContent);
-```
-
-#### postage (optional)
-
-You can choose first or second class postage for your precompiled letter. Set the value to first for first class, or second for second class. If you do not pass in this argument, the postage will default to second class.
-
-### Response
-
-If the request to the client is successful, the client returns a `LetterResponse`:
-
-```java
-UUID notificationId;
-String reference;
-String postage
-```
-
-### Error codes
-
-If the request is not successful, the client returns a `NotificationClientException` containing the relevant error code:
-
-|httpResult|Message|How to fix|
-|:--- |:---|:---|
-|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Cannot send letters with a team api key"`<br>`]}`|Use the correct type of [API key](#api-keys)|
-|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Cannot send letters when service is in trial mode - see https://www.notifications.service.gov.uk/trial-mode"`<br>`}]`|Your service cannot send this notification in [trial mode](https://www.notifications.service.gov.uk/features/using-notify#trial-mode)|
-|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "personalisation address_line_1 is a required property"`<br>`}]`|Send a valid PDF file|
-|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "reference is a required property"`<br>`}]`|Add a reference argument to the method call|
-|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "postage invalid. It must be either first or second. "`<br>`}]`|Change the value of postage argument in the method call to either 'first' or 'second'|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Check your system clock|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Use the correct API key. Refer to [API keys](#api-keys) for more information|
-|`429`|`[{`<br>`"error": "RateLimitError",`<br>`"message": "Exceeded rate limit for key type TEAM/TEST/LIVE of 3000 requests per 60 seconds"`<br>`}]`|Refer to [API rate limits](#api-rate-limits) for more information|
-|`429`|`[{`<br>`"error": "TooManyRequestsError",`<br>`"message": "Exceeded send limits (LIMIT NUMBER) for today"`<br>`}]`|Refer to [service limits](#service-limits) for the limit number|
-|N/A|`"message":"precompiledPDF must be a valid PDF file"`|Send a valid PDF file|
-|N/A|`"message":"reference cannot be null or empty"`|Populate the reference parameter|
-|N/A|`"message":"precompiledPDF cannot be null or empty"`|Send a PDF file with data in it|
-
-# Get message status
-
-Message status depends on the type of message you have sent.
-
-You can only get the status of messages that are 7 days old or newer.
 
 ## Status - text and email
 
@@ -511,22 +315,6 @@ You can only get the status of messages that are 7 days old or newer.
 |Pending|GOV.UK Notify is waiting for more delivery information.<br>GOV.UK Notify received a callback from the provider but the recipient's device has not yet responded. Another callback from the provider determines the final status of the notification.|
 |Sent / Sent internationally|The message was sent to an international number. The mobile networks in some countries do not provide any more delivery information. The GOV.UK Notify client API returns this status as `sent`. The GOV.UK Notify client app returns this status as `Sent internationally`.|
 
-## Status - letter
-
-|Status|information|
-|:---|:---|
-|Failed|The only failure status that applies to letters is `technical-failure`. GOV.UK Notify had an unexpected error while sending to our printing provider.|
-|Accepted|GOV.UK Notify has sent the letter to the provider to be printed.|
-|Received|The provider has printed and dispatched the letter.|
-
-## Status - precompiled letter
-
-|Status|information|
-|:---|:---|
-|Pending virus check|GOV.UK Notify has not completed a virus scan of the precompiled letter file.|
-|Virus scan failed|GOV.UK Notify found a potential virus in the precompiled letter file.|
-|Validation failed|Content in the precompiled letter file is outside the printable area. See the [GOV.UK Notify PDF letter specification](https://docs.notifications.service.gov.uk/documentation/images/notify-pdf-letter-spec-v2.3.pdf) for more information.|
-
 ## Get the status of one message
 
 ### Method
@@ -541,12 +329,12 @@ Notification notification = client.getNotificationById(notificationId);
 
 The ID of the notification. You can find the notification ID in the response to the [original notification method call](/java.html#response).
 
-You can also find it in your [GOV.UK Notify Dashboard](https://www.notifications.service.gov.uk).
+You can also find it in your [Dashboard](https://notification.cdssandbox.xyz/).
 
-1. Sign into GOV.UK Notify and select __Dashboard__.
-1. Select either __emails sent__, __text messages sent__, or __letters sent__.
+1. [Sign in](https://notification.cdssandbox.xyz/) and select __Dashboard__.
+1. Select either __emails sent__ or __text messages sent__
 1. Select the relevant notification.
-1. Copy the notification ID from the end of the page URL, for example `https://www.notifications.service.gov.uk/services/af90d4cb-ae88-4a7c-a197-5c30c7db423b/notification/ID`.
+1. Copy the notification ID from the end of the page URL, for example `https://notification.cdssandbox.xyz/services/af90d4cb-ae88-4a7c-a197-5c30c7db423b/notification/ID`.
 
 ### Response
 
@@ -641,7 +429,6 @@ You can filter by:
 
 * `email`
 * `sms`
-* `letter`
 
 #### reference (optional)
 
@@ -699,7 +486,7 @@ Template template = client.getTemplateById(templateId);
 
 #### templateId (required)
 
-Sign in to [GOV.UK Notify](https://www.notifications.service.gov.uk/) and go to the __Templates__ page to find the template ID.
+[Sign in](https://notification.cdssandbox.xyz/) and go to the __Templates__ page to find the template ID.
 
 ```
 String templateId='f33517ff-2a88-4f6e-b855-c550268ce08a';
@@ -745,7 +532,7 @@ Template template = client.getTemplateVersion(templateId, version);
 
 #### templateId (required)
 
-Sign in to [GOV.UK Notify](https://www.notifications.service.gov.uk/) and go to the __Templates__ page to find the template ID.
+[Sign in](https://notification.cdssandbox.xyz/) and go to the __Templates__ page to find the template ID.
 
 ```
 String templateId='f33517ff-2a88-4f6e-b855-c550268ce08a';
@@ -802,7 +589,6 @@ If you don’t use `templateType`, the client returns all templates. Otherwise y
 
 - `email`
 - `sms`
-- `letter`
 
 ### Response
 
@@ -812,7 +598,7 @@ If the request to the client is successful, the client returns a `TemplateList`:
 List<Template> templates;
 ```
 
-If no templates exist for a template type or there no templates for a service, the templates list is empty.
+If no templates exist for a template type or there are no templates for a service, the templates list is empty.
 
 ## Generate a preview template
 
@@ -833,7 +619,7 @@ The parameters in the personalisation argument must match the placeholder fields
 
 #### templateId (required)
 
-Sign in to [GOV.UK Notify](https://www.notifications.service.gov.uk/) and go to the __Templates__ page to find the template ID.
+[Sign in](https://notification.cdssandbox.xyz/) and go to the __Templates__ page to find the template ID.
 
 ```
 String templateId='f33517ff-2a88-4f6e-b855-c550268ce08a';
@@ -874,69 +660,3 @@ If the request is not successful, the client returns a `NotificationClientExcept
 |`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Check your system clock|
 |`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Use the correct API key. Refer to [API keys](#api-keys) for more information|
 
-
-# Get received text messages
-
-This API call returns one page of up to 250 received text messages. You can get either the most recent messages, or get older messages by specifying a particular notification ID in the [`olderThanId`](#olderThanId) argument.
-
-You can only get messages that are 7 days old or newer.
-
-You can also set up [callbacks](/java.html#callbacks) for received text messages.
-
-## Enable received text messages
-
-Contact the GOV.UK Notify team on the [support page](https://www.notifications.service.gov.uk/support) or through the [Slack channel](https://ukgovernmentdigital.slack.com/messages/govuk-notify) to enable receiving text messages for your service.
-
-## Get a page of received text messages
-
-### Method
-
-```java
-ReceivedTextMessageList response = client.getReceivedTextMessages(olderThanId);
-```
-
-To get the most recent messages, you must pass in an empty argument or `null`.
-
-To get older messages, pass the ID of an older notification into the `olderThanId` argument. This returns the next oldest messages from the specified notification ID.
-
-### Arguments
-
-#### olderThanId (optional)
-
-Input the ID of a received text message into this argument. If you use this argument, the client returns the next 250 received text messages older than the given ID.
-
-```
-String olderThanId='8e222534-7f05-4972-86e3-17c5d9f894e2'
-```
-
-If you pass in an empty argument or `null`, the client returns the most recent 250 text messages.
-
-### Response
-
-If the request to the client is successful, the client returns a `ReceivedTextMessageList` that returns all received texts.
-
-```java
-private List<ReceivedTextMessage> receivedTextMessages;
-private String currentPageLink;
-private String nextPageLink;
-```
-The `ReceivedTextMessageList` has the following properties:
-
-```java
-private UUID id;
-private String notifyNumber;
-private String userNumber;
-private UUID serviceId;
-private String content;
-private DateTime createdAt;
-```
-If the notification specified in the `olderThanId` argument is older than 7 days, the client returns an empty response.
-
-### Error codes
-
-If the request is not successful, the client returns a `NotificationClientException` containing the relevant error code:
-
-|httpResult|Message|How to fix|
-|:---|:---|:---|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Check your system clock|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Use the correct API key. Refer to [API keys](#api-keys) for more information|
