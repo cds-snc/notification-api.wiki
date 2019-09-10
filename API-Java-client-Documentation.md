@@ -409,7 +409,7 @@ Vous pouvez passer en arguments vides ou `null' pour ignorer ces filtres
 #### statut (optionnelles)
 
 | status | descriptif | textes | courriel |
-|:--- |:--- |:--- |:--- |:--- |:--- |
+|:--- |:--- |:--- |:--- |
 |created|GOV.UK Notify has placed the message in a queue, ready to be sent to the provider. It should only remain in this state for a few seconds.|Yes|Yes|
 |sending|GOV.UK Notify has sent the message to the provider. The provider will try to deliver the message to the recipient. GOV.UK Notify is waiting for delivery information.|Yes|Yes|
 |delivered|The message was successfully delivered|Yes|Yes|
