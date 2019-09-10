@@ -52,7 +52,7 @@ SendSmsResponse response = client.sendSms(
 
 ### Modificateurs
 
-#### templateId (required)
+#### templateId (nécessaire)
 
 [s'identifier](https://www.notifications.service.gov.uk/) and go to the __Templates__ page pour rechercher l'ID de modèle..
 
@@ -60,7 +60,7 @@ SendSmsResponse response = client.sendSms(
 String templateId="f33517ff-2a88-4f6e-b855-c550268ce08a";
 ```
 
-#### phoneNumber (required)
+#### phoneNumber (nécessaire)
 
 Le numéro de téléphone du destinataire du SMS. Ce numéro peut être un numéro canadien ou international
 
@@ -68,7 +68,7 @@ Le numéro de téléphone du destinataire du SMS. Ce numéro peut être un numé
 String phoneNumber="555-555-5555";
 ```
 
-#### personalisation (required)
+#### personalisation (nécessaire)
 
 Si un modèle comporte des champs réservés à des informations personnalisées telles que le nom ou le numéro de référence, vous devez fournir leurs valeurs dans une carte. Par exemple :
 
@@ -81,7 +81,7 @@ personalisation.put("list", listOfItems); // Will appear as a comma separated li
 
 Si un modèle n'a pas de champs de remplacement pour les informations personnalisées, vous devez passer dans une carte vide ou 'null'.
 
-#### reference (required)
+#### reference (nécessaire)
 
 Un identifiant unique que vous créez. Cette référence identifie un seul avis unique ou un lot d'avis. Il ne doit pas contenir d'informations personnelles telles que le nom ou l'adresse postale. Si vous n'avez pas de référence, vous devez passer dans une chaîne vide ou `null`. 
 
@@ -89,7 +89,7 @@ Un identifiant unique que vous créez. Cette référence identifie un seul avis 
 String reference='STRING';
 ```
 
-#### smsSenderId (optional)
+#### smsSenderId (optionnelles)
 
 Un identificateur exclusif de l'expéditeur de la notification par SMS. Pour trouver cette information, allez à l'écran __Text Message sender__ settings :
 
@@ -133,7 +133,7 @@ Tous les messages envoyés à l'aide des touches[team and whitelist](#team-and-w
 
 Si la demande n'aboutit pas, le client renvoie un `NotificationClientException` contenant le code d'erreur correspondant:
 
-|httpResult|Message|How to fix|
+|httpResult|Message|réparer|
 |:---|:---|:---|
 |`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient using a team-only API key"`<br>`]}`|Use the correct type of [API key](#api-keys)|
 |`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient when service is in trial mode"`<br>`}]`|Your service cannot send this notification in [trial mode](https://www.notifications.service.gov.uk/features/using-notify#trial-mode)|
@@ -145,7 +145,7 @@ Si la demande n'aboutit pas, le client renvoie un `NotificationClientException` 
 
 ## Envoyer un email
 
-### Method
+### Méthode
 
 ```java
 SendEmailResponse response = client.sendEmail(
@@ -157,7 +157,7 @@ SendEmailResponse response = client.sendEmail(
 );
 ```
 
-### Arguments
+### Modificateurs
 
 
 #### templateId (required)
