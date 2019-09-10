@@ -95,9 +95,9 @@ Un identificateur exclusif de l'expéditeur de la notification par SMS. Pour tro
 
 1. Connectez-vous à votre compte.
 1. aller à __Paramètres__.
-1. If you need to change to another service, select __Changer de service__ in the top right corner of the screen and select the correct one.
-1. Go to the __
-Paramètres du message texte__ section and select __Modifier__ on the __Envoyer des messages textes__ row.
+1. Si vous devez changer de service, sélectionnez __Changer de service__ dans le coin supérieur droit de l'écran et sélectionnez le bon.
+1. aller à les __
+Paramètres du message texte__ et sélectionnez __Modifier__ sur la ligne __Envoyer des messages textes__.
 
 Dans cet écran, vous pouvez ensuite effectuer les opérations suivantes:
 
@@ -160,25 +160,25 @@ SendEmailResponse response = client.sendEmail(
 ### Modificateurs
 
 
-#### templateId (required)
+#### templateId (nécessaire)
 
-[Sign in](https://notification.cdssandbox.xyz/) and go to the __Templates__ page to find the template ID.
+[s'identifier](https://notification.cdssandbox.xyz/) and go to the Templates page pour rechercher l'ID de modèle
 
 ```
 String templateId="f33517ff-2a88-4f6e-b855-c550268ce08a";
 ```
 
-#### emailAddress (required)
+#### emailAddress (nécessaire)
 
-The email address of the recipient.
+L'adresse courriel du destinataire
 
 ```
 String emailAddress='sender@something.com';
 ```
 
-#### personalisation (required)
+#### personnalisation (nécessaire)
 
-If a template has placeholder fields for personalised information such as name or application date, you must provide their values in a map. For example:
+Si un modèle comporte des champs réservés à des informations personnalisées telles que le nom ou la date d'application, vous devez fournir leurs valeurs dans une carte. Par exemple:
 
 ```java
 Map<String, Object> personalisation = new HashMap<>();
@@ -187,22 +187,22 @@ personalisation.put("application_date", "2018-01-01");
 personalisation.put("list", listOfItems); // Will appear as a bulleted list in the message
 
 ```
-If a template does not have any placeholder fields for personalised information, you must pass in an empty map or `null`.
+Si un modèle n'a pas de champs de remplacement pour les informations personnalisées, vous devez passer dans une carte vide ou 'null'.
 
-#### reference (required)
+#### reference (nécessaire)
 
-A unique identifier you create. This reference identifies a single unique notification or a batch of notifications. It must not contain any personal information such as name or postal address. If you do not have a reference, you must pass in an empty string or `null`.
+Un identifiant unique que vous créez. Cette référence identifie un seul avis unique ou un lot d'avis. Il ne doit pas contenir d'informations personnelles telles que le nom ou l'adresse postale. Si vous n'avez pas de référence, vous devez passer dans une chaîne vide ou 'null'.
 
 ```
 String reference='STRING';
 ```
 
-#### emailReplyToId (optional)
+#### emailReplyToId (optionnelles)
 
-This is an email reply-to address specified by you to receive replies from your users. Your service cannot go live until you set up at least one of these email addresses. To set up:
+Il s'agit d'une réponse par courriel à l'adresse que vous avez indiquée pour recevoir les réponses de vos utilisateurs. Votre service ne peut pas être mis en service tant que vous n'avez pas configuré au moins une de ces adresses courriels. A mettre en place \:
 
-1. Sign into your [account](https://notification.cdssandbox.xyz/).
-1. Go to __Settings__.
+1. Connectez-vous à votre compte..
+1. aller à Paramètres.
 1. If you need to change to another service, select __Switch service__ in the top right corner of the screen and select the correct one.
 1. Go to the __Email__ section and select __Manage__ on the __Email reply-to addresses__ row.
 1. Select __Change__ to specify the email address to receive replies, and select __Save__.
