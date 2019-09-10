@@ -2,7 +2,7 @@ Cette documentation s'adresse aux développeurs intéressés par l'utilisation d
 
 Le système de notification CDS-SNC est basé sur le travail effectué par GOV.UK de [Notify](https://www.notifications.service.gov.uk/). 
 
-#### Important Note
+#### Remarque importante
 > Pour vous connecter au système de notification CDS-SNC, vous devez utiliser un client GOV.UK. Cela signifie que certains messages d'erreur que vous obtenez sont spécifiques à GOV.UK Notify et vous lient directement à leur instance. Nous en sommes conscients et nous prévoyons de changer cela à l'avenir avec le développement de nos propres clients.
 
 Nous vous recommandons d'utiliser cette bibliothèque client plutôt que [l'API](https://github.com/cds-snc/notification-api) directement, car il n'y a pas de documentation pour utiliser l'API de cette façon
