@@ -1,5 +1,3 @@
-# Java client documentation
-
 This documentation is for developers interested in using the CDS-SNC notification Java library to send emails or text messages.
 
 The CDS-SNC Notification system is built on work done by GOV.UK of [Notify](https://www.notifications.service.gov.uk/). 
