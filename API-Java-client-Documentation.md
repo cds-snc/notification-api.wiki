@@ -201,21 +201,21 @@ String reference='STRING';
 
 Il s'agit d'une réponse par courriel à l'adresse que vous avez indiquée pour recevoir les réponses de vos utilisateurs. Votre service ne peut pas être mis en service tant que vous n'avez pas configuré au moins une de ces adresses courriels. A mettre en place \:
 
-1. Connectez-vous à votre compte..
+1. Connectez-vous à votre compte.
 1. aller à Paramètres.
-1. If you need to change to another service, select __Switch service__ in the top right corner of the screen and select the correct one.
-1. Go to the __Email__ section and select __Manage__ on the __Email reply-to addresses__ row.
-1. Select __Change__ to specify the email address to receive replies, and select __Save__.
+1. Si vous devez changer de service, sélectionnez **Changer de service** dans le coin supérieur droit de l'écran et sélectionnez le bon.
+1. aller à __Paramètres du courriel__ et sélectionnez Modifier sur la ligne __Adresses courriel de réponse__.
+1. sélectionnez __Configurer__ pour spécifier l'adresse e-mail de réception des réponses, puis sélectionnez __Save__.
 
 ```
 String emailReplyToId='8e222534-7f05-4972-86e3-17c5d9f894e2'
 ```
 
-If you do not have an `emailReplyToId`, you can leave out this argument.
+Si vous n'avez pas de `emailReplyToId', vous pouvez omettre cet modificateur.
 
-### Response
+### Réponse
 
-If the request to the client is successful, the client returns a `SendEmailResponse`:
+Si la demande au client est réussie, le client renvoie une  `SendEmailResponse`:
 
 ```java
 UUID notificationId;
@@ -228,45 +228,45 @@ String subject;
 Optional<String> fromEmail;
 ```
 
-### Error codes
+### Codes d'erreur
 
-If the request is not successful, the client returns a `NotificationClientException` containing the relevant error code:
+Si la demande n'aboutit pas, le client renvoie un 'NotificationClientException' contenant le code d'erreur correspondant:
 
-|httpResult|Message|How to fix|
+|httpResult|Message|réparer|
 |:--- |:---|:---|
-|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient using a team-only API key"`<br>`]}`|Use the correct type of [API key](#api-keys)|
-|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient when service is in trial mode - see https://www.notifications.service.gov.uk/trial-mode"`<br>`}]`|Your service cannot send this notification in [trial mode](https://www.notifications.service.gov.uk/features/using-notify#trial-mode)|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Check your system clock|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Use the correct API key. Refer to [API keys](#api-keys) for more information|
-|`429`|`[{`<br>`"error": "RateLimitError",`<br>`"message": "Exceeded rate limit for key type TEAM/TEST/LIVE of 3000 requests per 60 seconds"`<br>`}]`|Refer to [API rate limits](#api-rate-limits) for more information|
-|`429`|`[{`<br>`"error": "TooManyRequestsError",`<br>`"message": "Exceeded send limits (LIMIT NUMBER) for today"`<br>`}]`|Refer to [service limits](#service-limits) for the limit number|
-|`500`|`[{`<br>`"error": "Exception",`<br>`"message": "Internal server error"`<br>`}]`|Notify was unable to process the request, resend your notification|
+|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient using a team-only API key"`<br>`]}`|Utiliser le bon type de clé API|
+|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient when service is in trial mode - see https://www.notifications.service.gov.uk/trial-mode"`<br>`}]`|Votre service ne peut pas envoyer cette notification en mode d'essai.|
+|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Vérifier l'horloge de votre système|
+|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Utilisez la bonne clé API.|
+|`429`|`[{`<br>`"error": "RateLimitError",`<br>`"message": "Exceeded rate limit for key type TEAM/TEST/LIVE of 3000 requests per 60 seconds"`<br>`}]`|Vous avez dépassé votre limite de débit API|
+|`429`|`[{`<br>`"error": "TooManyRequestsError",`<br>`"message": "Exceeded send limits (LIMIT NUMBER) for today"`<br>`}]`|Vous avez dépassé votre limite de débit API|
+|`500`|`[{`<br>`"error": "Exception",`<br>`"message": "Internal server error"`<br>`}]`|Notify n'a pas été en mesure de traiter la demande, envoyez à nouveau votre notification.|
 
-## Send a file by email
+## Envoyer un fichier par email
 
-Send files without the need for email attachments.
+Envoyez des fichiers sans avoir besoin de pièces jointes.
 
-This is an invitation-only feature. [Contact the GOV.UK Notify team](https://notification.cdssandbox.xyz/support/ask-question-give-feedback) to enable this function for your service.
+Il s'agit d'une fonction sur invitation seulement. [Contactez-nous](https://notification.alpha.canada.ca/support/ask-question-give-feedback) pour l'activer.
 
-To send a file by email, add a placeholder field to the template then upload a file. The placeholder field will contain a secure link to download the file.
+Pour envoyer un fichier par courriel, ajoutez un champ de remplacement au modèle, puis téléchargez un fichier. Le champ de l'espace réservé contiendra un lien sécurisé pour télécharger le fichier.
 
-#### Add a placeholder field to the template
+#### Ajouter un champ de caractère de remplissage au modèle
 
-1. [Sign in](https://notification.cdssandbox.xyz/).
-1. Go to the __Templates__ page and select the relevant email template.
-1. Add a placeholder field to the email template using double brackets. For example:
+1. Connectez-vous à votre compte.
+1. aller à __Modèles__ et sélectionnez le modèle de courriel approprié.
+1. Ajoutez un champ de caractère de remplissage au modèle de courriel à l'aide de crochets doubles. Par exemple :
 
-"Download your file at: ((link_to_document))"
+"trouvez votre dossier ici: ((link_to_document))"
 
-#### Upload your file
+#### Téléchargez votre fichier
 
-The file you upload must be a PDF file smaller than 2MB.
+Le fichier que vous téléchargez doit être un fichier PDF plus petit que 2MB.
 
-1. Convert the PDF to a `byte[]`.
-1. Pass the `byte[]` to the personalisation argument.
-1. Call the [sendEmail method](#send-an-email).
+1. Convertir le PDF en un fichier `byte[]`.
+1. Passez `byte[]` à l'argument de personnalisation.
+1. Appelez le [sendEmail method](#send-an-email).
 
-For example:
+Par exemple:
 
 ```java
 ClassLoader classLoader = getClass().getClassLoader();
@@ -282,11 +282,11 @@ client.sendEmail(templateId,
                  emailReplyToId);
 ```
 
-### Error codes
+### Codes d'erreur
 
-If the request is not successful, the client returns an `HTTPError` containing the relevant error code.
+Si la requête n'aboutit pas, le client renvoie un `HTTPError` contenant le code d'erreur correspondant.
 
-|error.status_code|error.message|How to fix|
+|error.status_code|error.message|réparer|
 |:---|:---|:---|
 |`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient using a team-only API key"`<br>`]}`|Use the correct type of [API key](#api-keys)|
 |`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient when service is in trial mode - see https://www.notifications.service.gov.uk/trial-mode"`<br>`}]`|Your service cannot send this notification in [trial mode](https://www.notifications.service.gov.uk/features/using-notify#trial-mode)|
