@@ -410,44 +410,45 @@ Vous pouvez passer en arguments vides ou `null' pour ignorer ces filtres
 
 | status | descriptif | textes | courriel |
 |:--- |:--- |:--- |:--- |
-|created|GOV.UK Notify has placed the message in a queue, ready to be sent to the provider. It should only remain in this state for a few seconds.|Yes|Yes|
-|sending|GOV.UK Notify has sent the message to the provider. The provider will try to deliver the message to the recipient. GOV.UK Notify is waiting for delivery information.|Yes|Yes|
-|delivered|The message was successfully delivered|Yes|Yes|
-|sent / sent internationally|The message was sent to an international number. The mobile networks in some countries do not provide any more delivery information.|Yes||
-|pending|GOV.UK Notify is waiting for more delivery information.<br>GOV.UK Notify received a callback from the provider but the recipient's device has not yet responded. Another callback from the provider determines the final status of the notification.|Yes||
-|failed|This returns all failure statuses:<br>- permanent-failure<br>- temporary-failure<br>- technical-failure|Yes|Yes|
-|permanent-failure|The provider could not deliver the message because the email address or phone number was wrong. You should remove these email addresses or phone numbers from your database. You’ll still be charged for text messages to numbers that do not exist.|Yes|Yes|
-|temporary-failure|The provider could not deliver the message after trying for 72 hours. This can happen when the recipient's inbox is full or their phone is off. You can try to send the message again. You’ll still be charged for text messages to phones that are not accepting messages.|Yes|Yes|
-|technical-failure|Email / Text: Your message was not sent because there was a problem between Notify and the provider.<br>You’ll have to try sending your messages again. You will not be charged for text messages that are affected by a technical failure. <br><br>You can leave out this argument to ignore this filter.|Yes|Yes|
+|created|Notify a placé le message dans une file d'attente, prêt à être envoyé au fournisseur. Il ne devrait rester dans cet état que quelques secondes.|Yes|Yes|
+|sending|Notify a envoyé le message au fournisseur. Le fournisseur tentera de transmettre le message au destinataire. Notify attend les informations de livraison.|Yes|Yes|
+|delivered|Le message a été transmis avec succès|Yes|Yes|
+|sent / sent internationally|Le message a été envoyé à un numéro international. Dans certains pays, les réseaux mobiles ne fournissent plus d'informations de livraison.|Yes||
+|pending|Notify attend plus d'informations de livraison. <br> Notify a reçu un rappel du fournisseur mais l'appareil du destinataire n'a pas encore répondu. Un autre rappel du fournisseur détermine le statut final de l'avis.|Yes||
+|failed|Retourne tous les états de défaillance:<br>- défaillance permanente<br>- défaillance temporaire<br>- Défaillance technique|Yes|Yes|
+|défaillance permanente|Le fournisseur n'a pas pu livrer le message parce que l'adresse électronique ou le numéro de téléphone était erroné. Vous devez supprimer ces adresses e-mail ou numéros de téléphone de votre base de données. Vous serez toujours facturé pour les messages texte à des numéros qui n'existent pas.|Yes|Yes|
+|défaillance temporaire|Le fournisseur n'a pas pu livrer le message après avoir essayé pendant 72 heures. Cela peut se produire lorsque la boîte de réception du destinataire est pleine ou lorsque son téléphone est éteint. Vous pouvez réessayer d'envoyer le message. Vous devrez quand même payer des frais pour l'envoi de messages texte à des téléphones qui n'acceptent pas les messages.|Yes|Yes|
+|Défaillance technique|"Votre message n'a pas été envoyé parce qu'il y avait un problème entre Notify et le fournisseur. 
+Vous devrez réessayer d'envoyer vos messages. Vous ne serez pas facturé pour les messages texte qui sont affectés par une panne technique."|Yes|Yes|
 
-#### notificationType (optional)
+#### notificationType (optionnelles)
 
 You can filter by:
 
 * `email`
 * `sms`
 
-#### reference (optional)
+#### reference (optionnelles)
 
-A unique identifier you create if necessary. This reference identifies a single unique notification or a batch of notifications. It must not contain any personal information such as name or postal address.
+Un identifiant unique que vous créez si nécessaire. Cette référence identifie un seul avis unique ou un lot d'avis. Il ne doit pas contenir d'informations personnelles telles que le nom ou l'adresse postale.
 
 ```
 String reference='STRING';
 ```
 
-#### olderThanId (optional)
+#### olderThanId (optionnelles)
 
-Input the ID of a notification into this argument. If you use this argument, the client returns the next 250 received notifications older than the given ID.
+Entrez l'ID d'une notification dans cet argument. Si vous utilisez cet argument, le client renvoie les 250 notifications reçues suivantes plus anciennes que l'ID donné.
 
 ```
 String olderThanId='8e222534-7f05-4972-86e3-17c5d9f894e2'
 ```
 
-If you pass in an empty argument or `null`, the client returns the most recent 250 notifications.
+Si vous passez un argument vide ou "null", le client retourne les 250 notifications les plus récentes.
 
 ### Response
 
-If the request to the client is successful, the client returns a `NotificationList`:
+Si la demande au client est acceptée, le client retourne une. `NotificationList`:
 
 ```java
 List<Notification> notifications;
@@ -457,41 +458,41 @@ Optional<String> nextPageLink;
 
 ### Error codes
 
-If the request is not successful, the client returns a `NotificationClientException` containing the relevant error code:
+Si la demande n'aboutit pas, le client renvoie un `NotificationClientException` contenant le code d'erreur correspondant:
 
 |httpResult|Message||
 |:---|:---|:---|
-|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "bad status is not one of [created, sending, sent, delivered, pending, failed, technical-failure, temporary-failure, permanent-failure, accepted, received]"`<br>`}]`|Contact the GOV.UK Notify team|
-|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "Applet is not one of [sms, email, letter]"`<br>`}]`|Contact the GOV.UK Notify team|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Check your system clock|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Use the correct API key. Refer to [API keys](#api-keys) for more information|
+|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "bad status is not one of [created, sending, sent, delivered, pending, failed, technical-failure, temporary-failure, permanent-failure, accepted, received]"`<br>`}]`|Contacter l'équipe SNC Notify|
+|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "Applet is not one of [sms, email, letter]"`<br>`}]`|Contacter l'équipe SNC Notify|
+|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|vérifier l'horloge de votre système|
+|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Utilisez la bonne clé API.|
 
 
-# Get a template
+# Obtenir un modèle
 
-## Get a template by ID
+## Obtenir un modèle par ID
 
-### Method
+### Méthode
 
-This returns the latest version of the template.
+Cela renvoie la dernière version du modèle.
 
 ```java
 Template template = client.getTemplateById(templateId);
 ```
 
-### Arguments
+### Modificateurs
 
-#### templateId (required)
+#### templateId (nécessaire)
 
-[Sign in](https://notification.cdssandbox.xyz/) and go to the __Templates__ page to find the template ID.
+Connectez-vous à votre compte et allez à la page __Modèles__ pour trouver l'ID du modèle.
 
 ```
 String templateId='f33517ff-2a88-4f6e-b855-c550268ce08a';
 ```
 
-### Response
+### Réponse
 
-If the request to the client is successful, the client returns a `Template`:
+Si la demande est acceptée, le client retourne un 'modèle': 
 
 ```java
 UUID id;
@@ -508,40 +509,40 @@ Optional<Map<String, Object>> personalisation;
 
 ### Error codes
 
-If the request is not successful, the client returns a `NotificationClientException` containing the relevant error code:
+Si la demande n'aboutit pas, le client renvoie un `NotificationClientException` contenant le code d'erreur correspondant:
 
-|httpResult|Message|How to fix|
+|httpResult|Message|réparer|
 |:---|:---|:---|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Check your system clock|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Use the correct API key. Refer to [API keys](#api-keys) for more information|
-|`404`|`[{`<br>`"error": "NoResultFound",`<br>`"message": "No Result Found"`<br>`}]`|Check your [template ID](#arguments-template-id-required)|
+|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Vérifier l'horloge de votre système|
+|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Utiliser la bonne clé API.|
+|`404`|`[{`<br>`"error": "NoResultFound",`<br>`"message": "No Result Found"`<br>`}]`|Cvérifiez l'ID de votre modèle|
 
 
-## Get a template by ID and version
+## Obtenir un modèle par ID et version
 
-### Method
+### Méthode
 
 ```java
 Template template = client.getTemplateVersion(templateId, version);
 ```
 
-### Arguments
+### modificateurs
 
-#### templateId (required)
+#### templateId (nécessaire)
 
-[Sign in](https://notification.cdssandbox.xyz/) and go to the __Templates__ page to find the template ID.
+Connectez-vous à votre compte et allez à la page __Modèles__ pour trouver l'ID du modèle.
 
 ```
 String templateId='f33517ff-2a88-4f6e-b855-c550268ce08a';
 ```
 
-#### version (required)
+#### variante (nécessaire)
 
-The version number of the template.
+Le numéro de version du modèle.
 
-### Response
+### Réponse
 
-If the request to the client is successful, the client returns a `Template`:
+Si la demande est acceptée, le client retourne un " modèle ":
 
 ```Java
 UUID id;
@@ -558,50 +559,49 @@ Optional<Map<String, Object>> personalisation;
 
 ### Error codes
 
-If the request is not successful, the client returns a `NotificationClientException` containing the relevant error code:
+Si la demande n'aboutit pas, le client renvoie un `NotificationClientException` contenant le code d'erreur correspondant :
 
-|httpResult|message|How to fix|
+|httpResult|message|réparer|
 |:---|:---|:---|
-|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "id is not a valid UUID"`<br>`}]`|Check the notification ID|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Check your system clock|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Use the correct API key. Refer to [API keys](#api-keys) for more information|
-|`404`|`[{`<br>`"error": "NoResultFound",`<br>`"message": "No Result Found"`<br>`}]`|Check your [template ID](#get-a-template-by-id-and-version-arguments-template-id-required) and [version](#version)|
+|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "id is not a valid UUID"`<br>`}]`|Vérifier l'ID de la notification|
+|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|vérifier l'horloge de votre système|
+|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Utilisez la bonne clé API.|
+|`404`|`[{`<br>`"error": "NoResultFound",`<br>`"message": "No Result Found"`<br>`}]`|Vérifier l'ID de votre modèle et variante|
 
 
-## Get all templates
+## Obtenir tous les modèles
 
-### Method
+### Méthode
 
-This returns the latest version of all templates.
+Ceci renvoie la dernière version de tous les modèles.
 
 ```java
 TemplateList templates = client.getAllTemplates(templateType);
 ```
 
-### Arguments
+### Modificateurs
 
-#### templateType (optional)
+#### templateType (optionnelles)
 
-If you don’t use `templateType`, the client returns all templates. Otherwise you can filter by:
-
+Si vous n'utilisez pas `templateType', le client renvoie tous les modèles. Sinon, vous pouvez filtrer par:
 - `email`
 - `sms`
 
-### Response
+### Réponse
 
-If the request to the client is successful, the client returns a `TemplateList`:
+Si la demande est acceptée, le client renvoie une 'liste de modèles':
 
 ```java
 List<Template> templates;
 ```
 
-If no templates exist for a template type or there are no templates for a service, the templates list is empty.
+S'il n'existe aucun modèle pour un type de modèle ou s'il n'existe aucun modèle pour un service, la liste des modèles est vide.
 
-## Generate a preview template
+## Générer un modèle de prévisualisation
 
-### Method
+### Méthode
 
-This generates a preview version of a template.
+Ceci génère une version de prévisualisation d'un modèle.
 
 ```java
 TemplatePreview templatePreview = client.getTemplatePreview(
@@ -610,32 +610,32 @@ TemplatePreview templatePreview = client.getTemplatePreview(
 );
 ```
 
-The parameters in the personalisation argument must match the placeholder fields in the actual template. The API notification client ignores any extra fields in the method.
+Les paramètres du modificateur de personnalisation doivent correspondre aux champs de caractères génériques du modèle actuel. Le client de notification API ignore tout champ supplémentaire dans la méthode.
 
-### Arguments
+### Modificateurs
 
-#### templateId (required)
+#### templateId (nécessaire)
 
-[Sign in](https://notification.cdssandbox.xyz/) and go to the __Templates__ page to find the template ID.
+connectez-vous à votre compte et allez à la page __Modèles__ pour trouver l'ID du modèle.
 
 ```
 String templateId='f33517ff-2a88-4f6e-b855-c550268ce08a';
 ```
 
-#### personalisation (required)
+#### personnalisation (nécessaire)
 
-If a template has placeholder fields for personalised information such as name or application date, you must provide their values in a map. For example:
+Si un modèle comporte des champs réservés à des informations personnalisées telles que le nom ou la date d'application, vous devez fournir leurs valeurs dans une carte. Par exemple :
 
 ```java
 Map<String, Object> personalisation = new HashMap<>();
 personalisation.put("first_name", "Amala");
 personalisation.put("application_date", "2018-01-01");
 ```
-If a template does not have any placeholder fields for personalised information, you must pass in an empty map or `null`.
+Si un modèle n'a pas de champs de remplacement pour les informations personnalisées, vous devez passer dans une carte vide ou 'null'.
 
 ### Response
 
-If the request to the client is successful, the client returns a `TemplatePreview`:
+Si la demande au client est acceptée, le client renvoie un `TemplatePreview`:
 
 ```java
 UUID id;
@@ -646,14 +646,14 @@ Optional<String> subject;
 Optional<String> html;
 ```
 
-### Error codes
+### codes d'erreur
 
-If the request is not successful, the client returns a `NotificationClientException` containing the relevant error code:
+Si la demande n'aboutit pas, le client renvoie un `NotificationClientException` contenant le code d'erreur correspondant:
 
-|httpResult|message|How to fix|
+|httpResult|message|réparer|
 |:---|:---|:---|
-|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Missing personalisation: [PERSONALISATION FIELD]"`<br>`}]`|Check that the personalisation arguments in the method match the placeholder fields in the template|
-|`400`|`[{`<br>`"error": "NoResultFound",`<br>`"message": "No result found"`<br>`}]`|Check the [template ID](#generate-a-preview-template-required-arguments-template-id)|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Check your system clock|
-|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Use the correct API key. Refer to [API keys](#api-keys) for more information|
+|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Missing personalisation: [PERSONALISATION FIELD]"`<br>`}]`|Vérifier que les arguments de personnalisation de la méthode correspondent aux champs de caractères génériques du modèle|
+|`400`|`[{`<br>`"error": "NoResultFound",`<br>`"message": "No result found"`<br>`}]`Vérifier l'ID du modèle|
+|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|Vérifier l'horloge de votre système|
+|`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Utilisez la bonne clé API.|
 
