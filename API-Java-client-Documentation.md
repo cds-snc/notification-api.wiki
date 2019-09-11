@@ -1,9 +1,9 @@
 Cette documentation s'adresse aux développeurs intéressés par l'utilisation de la API Java client de notification CDS-SNC pour l'envoi d'e-mails ou de messages texte.
 
-Le système de notification CDS-SNC est basé sur le travail effectué par GOV.UK de [Notify](https://www.notifications.service.gov.uk/). 
+Le système de notification CDS-SNC est basé sur le travail effectué par GOV.UK de [Notification](https://www.notifications.service.gov.uk/). 
 
 #### Remarque importante
-> Pour vous connecter au système de notification CDS-SNC, vous devez utiliser un client GOV.UK. Cela signifie que certains messages d'erreur que vous obtenez sont spécifiques à GOV.UK Notify et vous lient directement à leur instance. Nous en sommes conscients et nous prévoyons de changer cela à l'avenir avec le développement de nos propres clients.
+> Pour vous connecter au système de notification CDS-SNC, vous devez utiliser un client GOV.UK. Cela signifie que certains messages d'erreur que vous obtenez sont spécifiques à GOV.UK Notification et vous lient directement à leur instance. Nous en sommes conscients et nous prévoyons de changer cela à l'avenir avec le développement de nos propres clients.
 
 Nous vous recommandons d'utiliser cette bibliothèque client plutôt que [l'API](https://github.com/cds-snc/notification-api) directement, car il n'y a pas de documentation pour utiliser l'API de cette façon
 
@@ -13,7 +13,7 @@ Nous vous recommandons d'utiliser cette bibliothèque client plutôt que [l'API]
 
 'notifications-java-client` se déploie à Bintray.
 
-Aller à la page [GOV.UK Notify Java page client sur Bintray](https://bintray.com/gov-uk-notify/maven/notifications-java-client) [lien externe]:
+Aller à la page [GOV.UK Notification Java page client sur Bintray](https://bintray.com/gov-uk-Notification/maven/notifications-java-client) [lien externe]:
 
 1. Sélectionnez __Set me up!__ et utilisez les instructions de téléchargement appropriées.
 1. Allez dans la section Paramètres de construction Maven de la page et copiez l'extrait de code de dépendance approprié.
@@ -25,7 +25,7 @@ Consulter le [client journal des modifications](https://github.com/alphagov/noti
 Ajoutez ce code à votre application :
 
 ```java
-import uk.gov.service.notify.NotificationClient;
+import uk.gov.service.Notification.NotificationClient;
 NotificationClient client = new NotificationClient(apiKey, apiEndpoint);
 ```
 **Remarque: Laisser un `/`à la fin de votre apiEndpoint causera une erreur `template missing required fields`**
@@ -240,7 +240,7 @@ Si la demande n'aboutit pas, le client renvoie un 'NotificationClientException' 
 |`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Utilisez la bonne clé API.|
 |`429`|`[{`<br>`"error": "RateLimitError",`<br>`"message": "Exceeded rate limit for key type TEAM/TEST/LIVE of 3000 requests per 60 seconds"`<br>`}]`|Vous avez dépassé votre limite de débit API|
 |`429`|`[{`<br>`"error": "TooManyRequestsError",`<br>`"message": "Exceeded send limits (LIMIT NUMBER) for today"`<br>`}]`|Vous avez dépassé votre limite de débit API|
-|`500`|`[{`<br>`"error": "Exception",`<br>`"message": "Internal server error"`<br>`}]`|Notify n'a pas été en mesure de traiter la demande, envoyez à nouveau votre notification.|
+|`500`|`[{`<br>`"error": "Exception",`<br>`"message": "Internal server error"`<br>`}]`|Notification n'a pas été en mesure de traiter la demande, envoyez à nouveau votre notification.|
 
 ## Envoyer un fichier par email
 
@@ -292,12 +292,12 @@ Si la requête n'aboutit pas, le client renvoie un `HTTPError` contenant le code
 |`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Can't send to this recipient when service is in trial mode - see https://www.notifications.service.gov.uk/trial-mode"`<br>`}]`|Impossible de l'envoyer à ce destinataire lorsque le service est en mode d'essai|
 |`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Unsupported document type '{}'. Supported types are: {}"`<br>`}]`|Le document que vous téléchargez doit être un fichier PDF|
 |`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Document didn't pass the virus scan"`<br>`}]`|Le document que vous téléchargez doit être exempt de virus.|
-|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Service is not allowed to send documents"`<br>`}]`|Contactez l'équipe SNC Notify|
+|`400`|`[{`<br>`"error": "BadRequestError",`<br>`"message": "Service is not allowed to send documents"`<br>`}]`|Contactez l'équipe SNC Notification|
 |`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|vérifier l'horloge de votre système|
 |`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Utilisez la bonne clé API|
 |`429`|`[{`<br>`"error": "RateLimitError",`<br>`"message": "Exceeded rate limit for key type TEAM/TEST/LIVE of 3000 requests per 60 seconds"`<br>`}]`|Dépassement de la limite de débit de l'API|
 |`429`|`[{`<br>`"error": "TooManyRequestsError",`<br>`"message": "Exceeded send limits (LIMIT NUMBER) for today"`<br>`}]`|Dépassement de la limite d'envoi|
-|`500`|`[{`<br>`"error": "Exception",`<br>`"message": "Internal server error"`<br>`}]`|Notify n'a pas été en mesure de traiter la demande, envoyez à nouveau votre notification.|
+|`500`|`[{`<br>`"error": "Exception",`<br>`"message": "Internal server error"`<br>`}]`|Notification n'a pas été en mesure de traiter la demande, envoyez à nouveau votre notification.|
 |`N\A`|`Document is larger than 2MB`|`Le document est plus grand que 2MB`|
 
 
@@ -305,17 +305,17 @@ Si la requête n'aboutit pas, le client renvoie un `HTTPError` contenant le code
 
 |Statut|Renseignements|
 |:---|:---|
-|Created|Notify a placé le message dans une file d'attente, prêt à être envoyé au fournisseur. Il ne devrait rester dans cet état que quelques secondes.|
-|Sending|Notify a envoyé le message au fournisseur. Le fournisseur tentera de transmettre le message au destinataire. Notify attend les informations de livraison.|
+|Created|Notification a placé le message dans une file d'attente, prêt à être envoyé au fournisseur. Il ne devrait rester dans cet état que quelques secondes.|
+|Sending|Notification a envoyé le message au fournisseur. Le fournisseur tentera de transmettre le message au destinataire. Notification attend les informations de livraison.|
 |Delivered|Le message a été transmis avec succès.|
-|Failed|Ceci couvre tous les états de défaillance:<br>- `permanent-failure` - "Le fournisseur n'a pas pu livrer le message parce que l'adresse électronique ou le numéro de téléphone était erroné. Vous devez supprimer ces adresses e-mail ou numéros de téléphone de votre base de données. Vous serez toujours facturé pour les messages texte à des numéros qui n'existent pas."<br>- `temporary-failure` - "Le fournisseur n'a pas pu livrer le message après avoir essayé pendant 72 heures. Cela peut se produire lorsque la boîte de réception du destinataire est pleine ou lorsque son téléphone est éteint. Vous pouvez réessayer d'envoyer le message. Vous devrez quand même payer des frais pour l'envoi de messages texte à des téléphones qui n'acceptent pas les messages."<br>- `technical-failure` - "Votre message n'a pas été envoyé parce qu'il y avait un problème entre Notify et le fournisseur. <br>Vous devrez réessayer d'envoyer vos messages. Vous ne serez pas facturé pour les messages texte qui sont affectés par une panne technique."|
+|Failed|Ceci couvre tous les états de défaillance:<br>- `permanent-failure` - "Le fournisseur n'a pas pu livrer le message parce que l'adresse électronique ou le numéro de téléphone était erroné. Vous devez supprimer ces adresses e-mail ou numéros de téléphone de votre base de données. Vous serez toujours facturé pour les messages texte à des numéros qui n'existent pas."<br>- `temporary-failure` - "Le fournisseur n'a pas pu livrer le message après avoir essayé pendant 72 heures. Cela peut se produire lorsque la boîte de réception du destinataire est pleine ou lorsque son téléphone est éteint. Vous pouvez réessayer d'envoyer le message. Vous devrez quand même payer des frais pour l'envoi de messages texte à des téléphones qui n'acceptent pas les messages."<br>- `technical-failure` - "Votre message n'a pas été envoyé parce qu'il y avait un problème entre Notification et le fournisseur. <br>Vous devrez réessayer d'envoyer vos messages. Vous ne serez pas facturé pour les messages texte qui sont affectés par une panne technique."|
 
 ## Statut - texte seulement
 
 |Statut|Renseignements|
 |:---|:---|
-|Pending|GOV.UK Notify is waiting for more delivery information.<br>GOV.UK Notify received a callback from the provider but the recipient's device has not yet responded. Another callback from the provider determines the final status of the notification.|
-|Sent / Sent internationally|Le message a été envoyé à un numéro international. Dans certains pays, les réseaux mobiles ne fournissent plus d'informations de livraison. L'API Notify client renvoie cet état sous la forme " envoyé ". L'application Notify client renvoie ce statut comme `Envoyé à l'international`.|
+|Pending|GOV.UK Notification is waiting for more delivery information.<br>GOV.UK Notification received a callback from the provider but the recipient's device has not yet responded. Another callback from the provider determines the final status of the notification.|
+|Sent / Sent internationally|Le message a été envoyé à un numéro international. Dans certains pays, les réseaux mobiles ne fournissent plus d'informations de livraison. L'API Notification client renvoie cet état sous la forme " envoyé ". L'application Notification client renvoie ce statut comme `Envoyé à l'international`.|
 
 ## Obtenir le statut d'un message
 
@@ -410,15 +410,15 @@ Vous pouvez passer en arguments vides ou `null' pour ignorer ces filtres
 
 | status | descriptif | textes | courriel |
 |:--- |:--- |:--- |:--- |
-|created|Notify a placé le message dans une file d'attente, prêt à être envoyé au fournisseur. Il ne devrait rester dans cet état que quelques secondes.|Yes|Yes|
-|sending|Notify a envoyé le message au fournisseur. Le fournisseur tentera de transmettre le message au destinataire. Notify attend les informations de livraison.|Yes|Yes|
+|created|Notification a placé le message dans une file d'attente, prêt à être envoyé au fournisseur. Il ne devrait rester dans cet état que quelques secondes.|Yes|Yes|
+|sending|Notification a envoyé le message au fournisseur. Le fournisseur tentera de transmettre le message au destinataire. Notification attend les informations de livraison.|Yes|Yes|
 |delivered|Le message a été transmis avec succès|Yes|Yes|
 |sent / sent internationally|Le message a été envoyé à un numéro international. Dans certains pays, les réseaux mobiles ne fournissent plus d'informations de livraison.|Yes||
-|pending|Notify attend plus d'informations de livraison. <br> Notify a reçu un rappel du fournisseur mais l'appareil du destinataire n'a pas encore répondu. Un autre rappel du fournisseur détermine le statut final de l'avis.|Yes||
+|pending|Notification attend plus d'informations de livraison. <br> Notification a reçu un rappel du fournisseur mais l'appareil du destinataire n'a pas encore répondu. Un autre rappel du fournisseur détermine le statut final de l'avis.|Yes||
 |failed|Retourne tous les états de défaillance:<br>- défaillance permanente<br>- défaillance temporaire<br>- Défaillance technique|Yes|Yes|
 |défaillance permanente|Le fournisseur n'a pas pu livrer le message parce que l'adresse électronique ou le numéro de téléphone était erroné. Vous devez supprimer ces adresses e-mail ou numéros de téléphone de votre base de données. Vous serez toujours facturé pour les messages texte à des numéros qui n'existent pas.|Yes|Yes|
 |défaillance temporaire|Le fournisseur n'a pas pu livrer le message après avoir essayé pendant 72 heures. Cela peut se produire lorsque la boîte de réception du destinataire est pleine ou lorsque son téléphone est éteint. Vous pouvez réessayer d'envoyer le message. Vous devrez quand même payer des frais pour l'envoi de messages texte à des téléphones qui n'acceptent pas les messages.|Yes|Yes|
-|Défaillance technique|"Votre message n'a pas été envoyé parce qu'il y avait un problème entre Notify et le fournisseur. 
+|Défaillance technique|"Votre message n'a pas été envoyé parce qu'il y avait un problème entre Notification et le fournisseur. 
 Vous devrez réessayer d'envoyer vos messages. Vous ne serez pas facturé pour les messages texte qui sont affectés par une panne technique."|Yes|Yes|
 
 #### notificationType (optionnelles)
@@ -462,8 +462,8 @@ Si la demande n'aboutit pas, le client renvoie un `NotificationClientException` 
 
 |httpResult|Message||
 |:---|:---|:---|
-|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "bad status is not one of [created, sending, sent, delivered, pending, failed, technical-failure, temporary-failure, permanent-failure, accepted, received]"`<br>`}]`|Contacter l'équipe SNC Notify|
-|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "Applet is not one of [sms, email, letter]"`<br>`}]`|Contacter l'équipe SNC Notify|
+|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "bad status is not one of [created, sending, sent, delivered, pending, failed, technical-failure, temporary-failure, permanent-failure, accepted, received]"`<br>`}]`|Contacter l'équipe SNC Notification|
+|`400`|`[{`<br>`"error": "ValidationError",`<br>`"message": "Applet is not one of [sms, email, letter]"`<br>`}]`|Contacter l'équipe SNC Notification|
 |`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Error: Your system clock must be accurate to within 30 seconds"`<br>`}]`|vérifier l'horloge de votre système|
 |`403`|`[{`<br>`"error": "AuthError",`<br>`"message": "Invalid token: signature, api token not found"`<br>`}]`|Utilisez la bonne clé API.|
 
@@ -622,7 +622,7 @@ connectez-vous à votre compte et allez à la page __Modèles__ pour trouver l'I
 String templateId='f33517ff-2a88-4f6e-b855-c550268ce08a';
 ```
 
-#### personnalisation (nécessaire)
+#### Personnalisation (nécessaire)
 
 Si un modèle comporte des champs réservés à des informations personnalisées telles que le nom ou la date d'application, vous devez fournir leurs valeurs dans une carte. Par exemple :
 
@@ -646,7 +646,7 @@ Optional<String> subject;
 Optional<String> html;
 ```
 
-### codes d'erreur
+### Codes d'erreur
 
 Si la demande n'aboutit pas, le client renvoie un `NotificationClientException` contenant le code d'erreur correspondant:
 
