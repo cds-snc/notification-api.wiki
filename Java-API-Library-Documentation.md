@@ -32,6 +32,8 @@ NotificationClient client = new NotificationClient(apiKey, apiEndpoint);
 
 To get an API key, [sign in](https://notification.cdssandbox.xyz/) and go to the __API integration__ page. You can find more information in the [API keys](#api-keys) section of the documentation.
 
+**Note: Change your endpoint to api.notification.alpha.canada.ca**
+
 # Send a message
 
 You can use the system to send text messages or emails.
