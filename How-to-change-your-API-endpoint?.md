@@ -1,1 +1,1 @@
-Coming soon!
+**Note: Change your endpoint to api.notification.alpha.canada.ca**
