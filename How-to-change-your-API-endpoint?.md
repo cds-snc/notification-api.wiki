@@ -19,7 +19,10 @@ public NotificationClient(string baseUrl, string apiKey)
 ```
 
 *PHP* 
-See config options https://github.com/alphagov/notifications-php-client/blob/master/src/Client.php#L84
+
+See config options:
+https://github.com/alphagov/notifications-php-client/blob/master/src/Client.php#L84
+
 
 
 
