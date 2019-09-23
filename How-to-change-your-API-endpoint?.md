@@ -1,12 +1,18 @@
 When setting up your Notify api client for the Canadian endpoint you need to pass a base url parameter before your api key.
 
-```
-NotifyClient(baseUrl, apiKey)
-```
 
-**Example:**
+**Examples:**
+
+*Node JS*
 ```
 NotifyClient("https://api.notification.alpha.canada.ca", apiKey)
 ```
+
+*Java*
+```
+public NotificationClient(final String apiKey, final String baseUrl) {
+```
+
+
 
 
