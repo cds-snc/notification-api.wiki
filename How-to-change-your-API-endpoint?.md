@@ -13,6 +13,10 @@ NotifyClient("https://api.notification.alpha.canada.ca", apiKey)
 public NotificationClient(final String apiKey, final String baseUrl) {
 ```
 
+*.Net*
+```
+public NotificationClient(string baseUrl, string apiKey) 
+```
 
 
 
