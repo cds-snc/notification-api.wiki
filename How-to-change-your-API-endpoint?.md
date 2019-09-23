@@ -18,6 +18,11 @@ public NotificationClient(final String apiKey, final String baseUrl) {
 public NotificationClient(string baseUrl, string apiKey) 
 ```
 
+*Python*
+
+See config options:
+https://github.com/alphagov/notifications-python-client/blob/master/notifications_python_client/base.py#L22
+
 *PHP* 
 
 See config options:
