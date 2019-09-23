@@ -7,16 +7,20 @@ When setting up your Notify api client for the Canadian endpoint you need to pas
 ```
 NotifyClient("https://api.notification.alpha.canada.ca", apiKey)
 ```
+https://github.com/alphagov/notifications-node-client
 
 *Java*
 ```
 public NotificationClient(final String apiKey, final String baseUrl) {
 ```
 
+https://github.com/alphagov/notifications-java-client
+
 *.Net*
 ```
 public NotificationClient(string baseUrl, string apiKey) 
 ```
+https://github.com/alphagov/notifications-net-client
 
 *Python*
 
