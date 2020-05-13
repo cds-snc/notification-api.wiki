@@ -29,8 +29,7 @@ https://github.com/alphagov/notifications-python-client/blob/master/notification
 
 ### PHP
 
-```
-
+```php
 require __DIR__ . '/vendor/autoload.php';
 
 $notifyClient = new \Alphagov\Notifications\Client([
