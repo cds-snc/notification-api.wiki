@@ -29,6 +29,18 @@ https://github.com/alphagov/notifications-python-client/blob/master/notification
 
 ### PHP
 
+```
+
+require __DIR__ . '/vendor/autoload.php';
+
+$notifyClient = new \Alphagov\Notifications\Client([
+	'baseUrl' => "https://api.notification.alpha.canada.ca",
+	'apiKey' => 'your-api-key',
+        'httpClient' => new \Http\Adapter\Guzzle6\Client
+]);
+```
+
+
 See config options:
 https://github.com/alphagov/notifications-php-client/blob/master/src/Client.php#L84
 
