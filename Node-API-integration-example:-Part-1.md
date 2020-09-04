@@ -2,25 +2,20 @@
 // index.js
 
 /**
- * Required External Modules
+ * External Modules
  */
 
 const express = require("express");
-const path = require("path");
 
 /**
  * App Variables
  */
 
 const app = express();
-const port = process.env.PORT || "8000";
+const port = "8000";
 
 /**
- *  App Configuration
- */
-
-/**
- * Routes Definitions
+ * Routes
  */
 
 app.get("/", (req, res) => {
@@ -32,6 +27,6 @@ app.get("/", (req, res) => {
  */
 
 app.listen(port, () => {
-  console.log(`Listening to requests on http://localhost:${port}`);
+  console.log(`Listening on http://localhost:${port}`);
 });
 ```
