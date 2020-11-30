@@ -5,7 +5,7 @@ When setting up your Notify api client for the Canadian endpoint you need to pas
 
 ### Node JS
 ```
-NotifyClient("https://api.notification.alpha.canada.ca", apiKey)
+NotifyClient("https://api.notification.canada.ca", apiKey)
 ```
 https://github.com/alphagov/notifications-node-client
 
@@ -33,8 +33,8 @@ https://github.com/alphagov/notifications-python-client/blob/master/notification
 require __DIR__ . '/vendor/autoload.php';
 
 $notifyClient = new \Alphagov\Notifications\Client([
-	'baseUrl' => "https://api.notification.alpha.canada.ca",
-	'apiKey' => 'your-api-key',
+  'baseUrl' => "https://api.notification.canada.ca",
+  'apiKey' => 'your-api-key',
         'httpClient' => new \Http\Adapter\Guzzle6\Client
 ]);
 ```
