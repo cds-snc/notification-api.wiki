@@ -4,7 +4,7 @@ Lorsque vous configurez votre client API Notify pour le point de terminaison can
 
 ### Node JS
 ```
-NotifyClient("https://api.notification.alpha.canada.ca", apiKey)
+NotifyClient("https://api.notification.canada.ca", apiKey)
 ```
 https://github.com/alphagov/notifications-node-client
 
