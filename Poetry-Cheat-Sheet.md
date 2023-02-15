@@ -183,8 +183,7 @@ poetry env use 3.10
 poetry env use system
 ```
 
-### Manually managing environments
-#### Removing environments
+### Removing environments
 Environments can be removed in the same manner that they can be activated
 ```shell
 # By path to python
