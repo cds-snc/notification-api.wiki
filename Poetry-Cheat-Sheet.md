@@ -199,7 +199,8 @@ poetry env use system
 
 ### Controlling Poetry's venv behaviour
 There are several useful configs for instructing poetry how to handle virtual environments:
-```
+
+```shell
 # Enable or disable automatic venv creation
 virtualenvs.create <true|false>
 
