@@ -6,6 +6,20 @@
 3. for debug
 You can find all the juicy details in the [official documentation](https://python-poetry.org/docs/).
 
+## Managing Poetry's config
+Poetry's configurations can be set either from the shell, or by environment variables.
+
+```shell
+# List the current config
+poetry config --list
+
+# Update a config by key
+poetry config experimental.new-installer <true|false>
+```
+
+### Using Environment Variables to override configs
+When overriding a config with env vars, prefix the config key with `POETRY_` and replace dots and dashes with underscores like so: `POETRY_EXPERIMENTAL_NEW_INSTALLER=true`
+
 ## Installing project dependencies
 ### Install all Dependencies
 ```shell
@@ -134,10 +148,98 @@ packages = []
 ```shell
 # Create a source distribution
 poetry build --format sdist
+
 # Create a wheel
 poetry build --format wheel
 ```
 
+## Working with virtual environments
+Poetry has built in virtual environment management. By default Poetry checks if it is being run from within a virtual environment and will utilize an existing environment. Otherwise Poetry will automatically create a virtual environment to isolate project dependencies from system dependencies.
+
+### Getting info about the current environment
+```shell
+# List all environments associated with he current project
+poetry env list
+
+# Get more detailed information about the currently activated env
+poetry env info
+```
+
+### Activating a virtual environment
+```shell
+# By path to python
+poetry env use $(which python)
+
+# By python version - if it exists in your path
+poetry env use python3.10
+poetry env use 3.10
+
+# Explicitly use the system environment
+poetry env use system
+```
+
+### Manually managing environments
+#### Removing environments
+Environments can be removed in the same manner that they can be activated
+```shell
+# By path to python
+poetry env use $(which python)
+
+# By python version - if it exists in your path
+poetry env use python3.10
+poetry env use 3.10
+
+# Explicitly use the system environment
+poetry env use system
+```
+
+### Controlling Poetry's venv behaviour
+There are several useful configs for instructing poetry how to handle virtual environments:
+```
+# Enable or disable automatic venv creation
+virtualenvs.create <true|false>
+
+# Use the system environment, this is typically paired with virtualenvs.create false
+virtualenvs.options.system-site-packages
+
+# Specify the path for Poetry to use when creating virtual envs
+virtualenvs.path <path>
+
+# Instruct Poetry to create <project_root>/.venv and use it for creating virtual envs
+virtualenvs.in-project <true|false>
+
+# Use the currently installed python for creation of virtual environments
+virtualenvs.prefer-active-python
+```
+### Isolating Poetry's environment
+In the case of CI pipelines and deployment environments it is useful to isolate Poetry from the system packages to avoid inadvertently removing or otherwise editing packages that either Poetry or the installed project depend on.
+
+```shell
+# Override Poetry's config to ensure it does not create venvs automatically
+POETRY_VIRTUAL_ENVS_CREATE=false
+
+# Set up your venv paths
+POETRY_VENV=/poetry/belongs/here
+PROJECT_VENV=/project/venv/belongs/here
+
+# Add the virtual env paths to the PATH variable
+PATH="#{PROJECT_VENV}/bin:${POETRY_VENV}/bin:$PATH"
+
+# Create a venv to house poetry
+python -m venv ${POETRY_VENV}
+
+# Install poetry into it's venv
+${POETRY_VENV}/bin/pip3 install poetry
+
+# Create a venv for the project
+python -m venv ${PROJECT_VENV}
+
+# Activate the project venv and install dependencies
+. ${PROJECT_VENV}/bin/activate
+poetry install
+```
+
+For a more concrete example of how this plays out in practice see admin's [Dockerfile.lambda](https://github.com/cds-snc/notification-admin/blob/main/ci/Dockerfile.lambda).
 
 ## Some cool extras
 ### View the project's full dependency tree
