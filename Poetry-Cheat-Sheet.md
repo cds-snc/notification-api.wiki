@@ -7,7 +7,7 @@
 You can find all the juicy details in the [official documentation](https://python-poetry.org/docs/).
 
 ## Managing Poetry's config
-Poetry's configurations can be set either from the shell, or by environment variables.
+[Poetry's configurations](https://github.com/cds-snc/notification-admin/blob/main/ci/Dockerfile.lambda) can be set either from the shell, or by environment variables.
 
 ```shell
 # List the current config
