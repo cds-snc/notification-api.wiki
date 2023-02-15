@@ -19,7 +19,7 @@ poetry config experimental.new-installer <true|false>
 
 ### Using Environment Variables to override configs
 When overriding a config with env vars, prefix the config key with `POETRY_` and replace dots and dashes with underscores like so: 
-```
+```shell
 poetry config experimental.new-installer true
 # Becomes
 POETRY_EXPERIMENTAL_NEW_INSTALLER=true
