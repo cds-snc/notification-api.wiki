@@ -243,8 +243,9 @@ python -m venv ${PROJECT_VENV}
 . ${PROJECT_VENV}/bin/activate
 poetry install
 ```
+**Important note**: To ensure the correct version of python is used, we must give precedence to the project's virtual environment path, not Poetry's virtual environment.
 
-For a more concrete example of how this plays out in practice see admin's [Dockerfile.lambda](https://github.com/cds-snc/notification-admin/blob/main/ci/Dockerfile.lambda).
+For a more concrete example of how this plays out in practice, see admin's [Dockerfile.lambda](https://github.com/cds-snc/notification-admin/blob/main/ci/Dockerfile.lambda).
 
 ## Some cool extras
 ### View the project's full dependency tree
