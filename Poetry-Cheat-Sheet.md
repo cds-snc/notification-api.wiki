@@ -265,3 +265,6 @@ poetry show SQLAlchemy --tree
 ```shell
 poetry show --outdated
 ```
+
+## Updating Project versions
+With the introduction of `pyproject.toml`, we no longer no longer update project versions with `version.py`. For example when we need to bump utils' project version that is now done in `pyproject.toml` under the `[tool.poetry]` section.
