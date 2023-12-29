@@ -43,13 +43,14 @@ This file brings everything together. It instructs VSCode how to handle creation
 
 
 # Configure the projects
+
 ## `.env` configs
 Each project relies on a `.env` Flask configuration file that should be placed in the root of the project. You can find one for each respective project in 1Password: `Canadian Digital Service > CDS Platform - Notify Local (NEW)`.
 
 1. Create a file named `.env` at the root of each project
 2. Copy the contents from 1Password into each respective `.env` file.
 
-### `launch.json` configs
+## `launch.json` configs
 The last piece needed is a launch configuration to instruct VSCode how to launch the apps. The configs can be found in 1Password. 
 
 1. Add the following directory structure in each project:  `<project_root>/.vscode
