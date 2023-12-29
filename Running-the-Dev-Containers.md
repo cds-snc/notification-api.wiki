@@ -198,3 +198,7 @@ We stand up and tear down a separate DB when running unit tests in API. Sometime
 
 
 Manually remove DB instances with the name `test_notitification_api_[gw0|gw1...]` and try running the tests again. This should regenerate a test DB from scratch and usually corrects most DB <-> unit test related issues.
+
+# I can run Admin but the styling is wrong up or translations are missing
+Make sure you've built the static assets: `npm run build`
+Make sure that Tailwind CSS styles are compiled: `npm run tailwind`
