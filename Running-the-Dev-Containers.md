@@ -158,6 +158,6 @@ We use a tool called Poetry to create and automagically manage the Python virtua
 >If this isn't present, right click the status bar and check the `Selected Python Interpreter` option.
 3. To change the selected Interpreter click current interpreter on the status bar and select the Poetry environment in the Command Palette window that opens.
 
-> If the Poetry environment isn't listed
-> 1. Select `Enter interpreter path...`
-> 2. Navigate to `/home/vscode/.cache/pypoetry/virtualenvs/<project-name-some_id-py3.10>/bin/python3.10`
+If the Poetry environment isn't listed
+1. Select `Enter interpreter path...`
+2. Navigate to `/home/vscode/.cache/pypoetry/virtualenvs/<project-name-some_id-py3.10>/bin/python3.10`
