@@ -197,7 +197,7 @@ poetry install
 We stand up and tear down a separate DB when running unit tests in API. Sometimes this DB can become invalid during this process, leading to errors ranging from missing tables, to constraint violations. 
 
 
-Use pgAdmin or your favourite DB explorer to manually remove DB instances named 
+Use pgAdmin or your favourite DB explorer to manually remove test DB instances.
 ```
 test_notitification_api
 test_notitification_api_gw0
