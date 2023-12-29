@@ -195,4 +195,5 @@ poetry install
 
 # My API unit tests suddenly stopped working
 We stand up and tear down a separate DB when running unit tests in API. Sometimes this DB can become invalid during this process, leading to errors ranging from missing tables, to constraint violations. 
-To correct this, manually remove DB instances with the name `test_notitification_api_[gw0|gw1...]` and try running the tests again.
+
+Manually remove DB instances with the name `test_notitification_api_[gw0|gw1...]` and try running the tests again. This should regenerate a test DB from scratch and usually corrects most unit test related issues.
