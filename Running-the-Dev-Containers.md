@@ -165,9 +165,9 @@ If the above is in order, it's time to inspect the `bridge` network in Docker, t
 3. Add any missing containers to the bridge network: `docker network connect bridge <container-id>`
 
 
-## I selected a Python interpreter but the app still won't launch
+# I get missing module errors when running an app
 
-We use a tool called Poetry to create and automagically manage the Python virtual environments that the apps run in. Occasionally VSCode doesn't pick up this virtual environment and must be pointed to manually.
+We use a tool called [Poetry](https://python-poetry.org/) to manage dependencies and create Python virtual environments for the apps run in. Occasionally VSCode doesn't pick up this virtual environment and must be pointed to manually.
 
 1. Open a Python source file in VSCode
 2. Check the bottom status bar and ensure the selected Python interpreter indicates Poetry:
@@ -180,3 +180,15 @@ We use a tool called Poetry to create and automagically manage the Python virtua
 If the Poetry environment isn't listed
 1. Select `Enter interpreter path...`
 2. Navigate to `/home/vscode/.cache/pypoetry/virtualenvs/<project-name-some_id-py3.10>/bin` and select `python3.10`
+
+### Okay I fixed the virtual environment but still no dice, what gives?
+Try reinstalling the project's dependencies and running the app again.
+
+```shell
+# Make sure the lock file is not out of date
+poetry lock --check
+# Update the lock file if inconsistencies are found
+poetry lock --no-update
+# Install the project dependencies
+poetry install
+```
