@@ -94,9 +94,9 @@ Once you built and ran the DD-API container and app you'll need to change a few 
 4. Navigate to `API Integration > API keys` and create a `Live API key`
 > Take note of the API key as it is needed in the next steps
 5. Use a tool like **[Postman](https://www.postman.com/)** to send the following request to: `http://localhost:6011/v2/notifications/email`
-> Make sure you set the following headers: 
-> - `Authorization` : The API key you created in step 4
-> - `Content-Type` : application/json
+Make sure you set the following headers: 
+- `Authorization` : <The API key created in step 4>
+- `Content-Type` : application/json
 ```
 {
   "email_address": "<YOUR EMAIL ADDRESS>",
