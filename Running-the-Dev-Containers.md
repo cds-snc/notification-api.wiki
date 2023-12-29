@@ -159,7 +159,7 @@ curl -i -X POST \
 
 > In simple terms, [host.docker.internal](https://docs.docker.com/desktop/networking/#i-want-to-connect-from-a-container-to-a-service-on-the-host) is like the Docker version of localhost, except with a little extra DNS magic. It is scoped to a virtual network in Docker In this case the `bridge` network. 
 
-If the above is in order, it's time to inspect the `bridge` network in Docker, to ensure that both the Admin and API containers are both present. Open a terminal and:
+If the above is in order, it's time to inspect the `bridge` network in Docker to ensure that the Admin and API containers are both present in the same network. Open a terminal and:
 1. Identify the ADMIN and API containers: `docker container ls`
 2. Check the bridge network: `docker network inspect bridge`
 3. Add any missing containers to the bridge network: `docker network connect bridge <container-id>`
