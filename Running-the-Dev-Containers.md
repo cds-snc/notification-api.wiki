@@ -197,7 +197,10 @@ poetry install
 We stand up and tear down a separate DB when running unit tests in API. Sometimes this DB can become invalid during this process, leading to errors ranging from missing tables, to constraint violations. 
 
 
-Use pgAdmin or your favourite DB explorer to manually remove DB instances named `test_notitification_api_[gw0|gw1...]`. Running the tests again to regenerate the test DB from scratch. This usually corrects most DB <-> unit test related issues.
+Use pgAdmin or your favourite DB explorer to manually remove DB instances named `test_notitification_api_[gw0|gw1...]`. 
+
+
+Run the tests again to regenerate the test DB from scratch. This usually corrects most DB <-> unit test related issues.
 
 # I can run Admin but styling is wrong / translations are missing
 Make sure you've built the static assets: `npm run build`
