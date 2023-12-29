@@ -80,8 +80,10 @@ Start API the same way you started Admin, running both the `Python: Flask` and `
 
 If all goes well, you're ready to start developing. If you ran into issues check out the troubleshooting section or hit up one of your fellow devs and we'll help you out.
 ## Document Download API
-Lastly, in order to send notifications with attached files, you need the Document Download API running.
+Lastly, in order to send notifications with attached files, the Document Download API app needs to be running.
+
 ### Verify it's working
+Once you have DD-API up and running.
 1. Log in and navigate to your service settings
 2. Under the `Emails` settings enable the `Send files by email` setting
 3. Navigate to your Dashboard and create a new **email** template
