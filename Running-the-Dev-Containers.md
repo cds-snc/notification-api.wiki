@@ -1,5 +1,10 @@
+# WIP TODO list:
+- Add launch.json files to 1Password for each project
+- Flesh out the troubleshooting section 
+- Add a section on running and debugging the tests. (NOTIFY_ENVIRONMENT=[test|development])
+
 # Prerequisites
-This guide assumes you have completed the following prerequisite tasks.
+This wiki assumes you have completed the following prerequisite tasks.
 * Setup 1Password and have access to the Notify folders
 * Have access to your own AWS accounts for both the Staging and Production environments
 * Docker Desktop is installed on your machine
@@ -51,7 +56,7 @@ Each project relies on a `.env` Flask configuration file that should be placed i
 2. Copy the contents from 1Password into each respective `.env` file.
 
 ## `launch.json` configs
-The last piece needed is a launch configuration to instruct VSCode how to launch the apps. The configs can be found in 1Password. (**TODO: add launch.json files to 1Password 😅**)
+The last piece needed is a launch configuration to instruct VSCode how to launch the apps. The configs can be found in 1Password. 
 
 1. Add the following directory structure in each project:  `<project_root>/.vscode`
 2. In the `.vscode` directory, create a file called `launch.json`
