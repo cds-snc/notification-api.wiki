@@ -143,17 +143,21 @@ curl -i -X POST \
 > In simple terms, [host.docker.internal](https://docs.docker.com/desktop/networking/#i-want-to-connect-from-a-container-to-a-service-on-the-host) is like the Docker version of localhost, except with a little extra DNS magic. It is scoped to a virtual network in Docker In this case the `bridge` network. 
 
 If the above is in order, it's time to inspect the `bridge` network in Docker, to ensure that both the Admin and API containers are both present. Open a terminal and:
->1. Identify the ADMIN and API containers: `docker container ls`
->2. Check the bridge network: `docker network inspect bridge`
->3. Add any missing containers to the bridge network: `docker network connect bridge <container-id>`
+1. Identify the ADMIN and API containers: `docker container ls`
+2. Check the bridge network: `docker network inspect bridge`
+3. Add any missing containers to the bridge network: `docker network connect bridge <container-id>`
 
 ## I selected a Python interpreter but the app still won't launch
 We use a tool called Poetry to create and automagically manage the Python virtual environments that the apps run in. Occasionally VSCode doesn't pick up this virtual environment and must be pointed to manually.
+
 1. Open a Python source file in VSCode
 2. Check the bottom status bar and ensure the selected Python interpreter indicates Poetry:
+
 ![Screenshot 2023-12-29 at 1 14 00 PM](https://github.com/cds-snc/notification-api/assets/7444334/527acd9d-aab1-4a2a-b65b-8d4e33753ff2)
+
 >If this isn't present, right click the status bar and check the `Selected Python Interpreter` option.
 3. To change the selected Interpreter click current interpreter on the status bar and select the Poetry environment in the Command Palette window that opens.
+
 > If the Poetry environment isn't listed
 > 1. Select `Enter interpreter path...`
 > 2. Navigate to `/home/vscode/.cache/pypoetry/virtualenvs/<project-name-some_id-py3.10>/bin/python3.10`
