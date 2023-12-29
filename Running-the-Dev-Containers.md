@@ -23,7 +23,7 @@ This wiki assumes you have completed the following prerequisite tasks.
 # What sorcery is this? 
 >If you're familiar with Docker and Dev Containers already, feel free to [skip ahead to the configuration section](https://github.com/cds-snc/notification-api/wiki/Running-the-Dev-Containers#configure-the-projects).
 
-Since you're waiting for the dev container and project to build, now is a good time to learn about the basics of the dev container setup.
+Since you're waiting for the dev container and project to build, it's a good time to learn some dev container basics.
 
 In each project you'll notice a `.devcontainer` folder structured similarly to the one pictured below.
 
