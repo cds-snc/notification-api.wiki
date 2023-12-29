@@ -160,4 +160,4 @@ We use a tool called Poetry to create and automagically manage the Python virtua
 
 If the Poetry environment isn't listed
 1. Select `Enter interpreter path...`
-2. Navigate to `/home/vscode/.cache/pypoetry/virtualenvs/<project-name-some_id-py3.10>/bin/python3.10`
+2. Navigate to `/home/vscode/.cache/pypoetry/virtualenvs/<project-name-some_id-py3.10>/bin` and select `python3.10`
