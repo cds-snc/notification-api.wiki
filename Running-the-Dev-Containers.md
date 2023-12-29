@@ -201,4 +201,6 @@ Manually remove DB instances with the name `test_notitification_api_[gw0|gw1...]
 
 # I can run Admin but styling is wrong / translations are missing
 Make sure you've built the static assets: `npm run build`
+
+
 Make sure that Tailwind CSS styles are compiled: `npm run tailwind`
