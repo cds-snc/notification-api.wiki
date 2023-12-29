@@ -1,10 +1,3 @@
-# Table of contents
-* [How to work with dev containers in VSCode](https://github.com/cds-snc/notification-api/wiki/Running-the-Dev-Containers#how-to-work-with-dev-containers-in-vscode)
-* [What sorcery is this?](https://github.com/cds-snc/notification-api/wiki/Running-the-Dev-Containers#what-sorcery-is-this)
-* [Configure the projects](https://github.com/cds-snc/notification-api/wiki/Running-the-Dev-Containers#configure-the-projects)
-* [Launching the apps](https://github.com/cds-snc/notification-api/wiki/Running-the-Dev-Containers#launching-the-apps)
-* [Troubleshooting and FAQs](https://github.com/cds-snc/notification-api/wiki/Running-the-Dev-Containers#launching-the-apps)
-
 # Prerequisites
 This guide assumes you have completed the following prerequisite tasks.
 * Setup 1Password and have access to the Notify folders
