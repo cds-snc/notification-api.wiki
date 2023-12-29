@@ -24,16 +24,21 @@ In each project you'll notice a `.devcontainer` folder structured similarly to t
 
 >![Screenshot 2023-12-28 at 12 05 43 PM](https://github.com/cds-snc/notification-api/assets/7444334/ec6b4580-7085-4ddd-a393-b9bbf78e3126)
 
-
 Let's briefly go over how these files relate to one another.
-#### [Dockerfile](https://docs.docker.com/engine/reference/builder/)
+
+## [Dockerfile](https://docs.docker.com/engine/reference/builder/)
 A set of instructions used by Docker to build an image that serves as the basis for the our Dev Container environment. OS and root level operations are defined here. 
+
 >Install OS level dependencies and packages (`git, npm, nodejs, vim` etc.), perform root-level operations (`chown, chmod, set env vars` etc)
-#### Scripts 
-These shell scripts execute within the the container after it is built. They are geared toward user space actions and general project setup. 
->Set up terminal aliases and autocompletions, install python/JS dependencies, build the project
-#### [devcontainer.json](https://code.visualstudio.com/docs/devcontainers/create-dev-container)
+
+## Scripts 
+These shell scripts execute within the the container after it is built. They are geared toward user space actions and general project setup.
+ 
+>Set up terminal aliases and autocompletions, install python/JS dependencies, automatically kick off a project build
+
+## [devcontainer.json](https://code.visualstudio.com/docs/devcontainers/create-dev-container)
 This file brings everything together. It instructs VSCode how to handle creation of, and access to a dev container as well as automatically configuring VSCode extensions.
+
 >Which Dockerfile is used to build the container, will we use bash or zsh, what VSCode extensions are should be installed, which scripts should run after the container is built
 
 
@@ -50,6 +55,8 @@ The last piece needed is a launch configuration to instruct VSCode how to launch
 1. Add the following directory structure in each project:  `<project_root>/.vscode
 2. In the `.vscode` directory, create a file called `launch.json`
 3. Copy the contents from 1Password into each respective `launch.json` file
+
+
 # Launching the apps
 With the configurations in place and the dev containers built, running the application is as simple as: 
 1. Navigate to `Run and Debug` 
@@ -71,7 +78,6 @@ Start API the same way you started Admin, running both the `Python: Flask` and `
 
 >![Screenshot 2023-12-29 at 1 05 54 PM](https://github.com/cds-snc/notification-api/assets/7444334/5ffcd00d-2734-4ab0-8bd0-ad0cf64052d2)
 
-
 #### Explore the app: 
 1. Create an account 
 2. log in 
@@ -91,16 +97,19 @@ Once you built and ran the DD-API container and app you'll need to change a few 
 2. Under the `Emails` settings enable the `Send files by email` setting
 3. Navigate to your Dashboard and create a new **email** template
 > Make sure to include a variable in the template body, `((var))` will do.
+
 4. Navigate to `API Integration > API keys` and create a `Live API key`
 > Take note of the API key as it is needed in the next steps
+
 5. Use a tool like **[Postman](https://www.postman.com/)** to send the following request to: `http://localhost:6011/v2/notifications/email`
 Make sure you set the following headers: 
-- `Authorization` : <The API key created in step 4>
+- `Authorization` : <API KEY FROM STEP 4>
 - `Content-Type` : application/json
+
 ```
 {
   "email_address": "<YOUR EMAIL ADDRESS>",
-  "template_id": "<TEMPLATE ID>",
+  "template_id": "<TEMPLATE ID FROM STEP 3>",
   "personalisation": {
     "var": "var",
     "application_file": {
@@ -117,12 +126,12 @@ Make sure you set the following headers:
 Alternatively you can use a curl command:
 ```
 curl -i -X POST \
-   -H "Authorization:ApiKey-v1 <YOUR API KEY>" \
+   -H "Authorization:ApiKey-v1 <API KEY FROM STEP 4>" \
    -H "Content-Type:application/json" \
    -d \
 '{
   "email_address": "<YOUR EMAIL ADDRESS>",
-  "template_id": "<TEMPLATE ID>",
+  "template_id": "<TEMPLATE ID FROM STEP 3>",
   "personalisation": {
     "var": "var",
     "application_file": {
@@ -134,7 +143,9 @@ curl -i -X POST \
 }' \
  'http://localhost:6011/v2/notifications/email'
 ```
+
 # Troubleshooting & FAQs
+
 ## I see the error: "Sorry, we’re experiencing technical difficulties" when I navigate to the home page
 
 * Have you built and ran the the API app?
@@ -147,7 +158,9 @@ If the above is in order, it's time to inspect the `bridge` network in Docker, t
 2. Check the bridge network: `docker network inspect bridge`
 3. Add any missing containers to the bridge network: `docker network connect bridge <container-id>`
 
+
 ## I selected a Python interpreter but the app still won't launch
+
 We use a tool called Poetry to create and automagically manage the Python virtual environments that the apps run in. Occasionally VSCode doesn't pick up this virtual environment and must be pointed to manually.
 
 1. Open a Python source file in VSCode
