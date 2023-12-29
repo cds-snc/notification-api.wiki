@@ -167,7 +167,7 @@ If the above is in order, it's time to inspect the `bridge` network in Docker, t
 
 # I get missing module errors when running an app
 
-We use a tool called [Poetry](https://python-poetry.org/) to manage dependencies and create Python virtual environments for the apps run in. Occasionally VSCode doesn't pick up this virtual environment and must be pointed to manually.
+We use a tool called [Poetry](https://python-poetry.org/) to manage dependencies and create Python virtual environments for the apps run in. When the dev container is built, the app's dependencies are installed in this venv. Occasionally VSCode doesn't pick up this venv and you need to manually point VSCode to it.
 
 1. Open a Python source file in VSCode
 2. Check the bottom status bar and ensure the selected Python interpreter indicates Poetry:
