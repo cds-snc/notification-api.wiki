@@ -192,3 +192,7 @@ poetry lock --no-update
 # Install the project dependencies
 poetry install
 ```
+
+# My API unit tests suddenly stopped working
+We stand up and tear down a separate DB when running unit tests in API. Sometimes this DB can become invalid during this process, leading to errors ranging from missing tables, to constraint violations. 
+To correct this, manually remove DB instances with the name `test_notitification_api_[gw0|gw1...]` and try running the tests again.
