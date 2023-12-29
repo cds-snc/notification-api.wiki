@@ -90,7 +90,7 @@ Start API the same way you started Admin, running both the `Python: Flask` and `
 3. Create a service and template
 4. Perform a send
 
-If all goes well, you're ready to start developing. If you ran into issues check out the troubleshooting section or hit up one of your fellow devs and we'll help you out.
+If all goes well, you're ready to start developing. If you ran into issues check out the [troubleshooting section](https://github.com/cds-snc/notification-api/wiki/Running-the-Dev-Containers#troubleshooting--faqs) or hit up one of your fellow devs on Slack and we'll help you out.
 
 
 ## Document Download API
