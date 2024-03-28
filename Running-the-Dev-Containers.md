@@ -65,6 +65,8 @@ The last piece needed is a launch configuration to instruct VSCode how to launch
 
 
 # Launching the apps
+> `TODO: Mention how you can also start the apps / celery via makefile commands`
+
 With the configurations in place and the dev containers built, running the application is as simple as: 
 1. Navigate to `Run and Debug` 
 2. Select `Python: Flask` from the drop down
