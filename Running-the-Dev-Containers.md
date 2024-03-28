@@ -232,4 +232,4 @@ docker stop $(docker ps -a -q)
 docker system prune --volumes
 ```
 
-Re-open / rebuild the project's container(s) in VSCode, refer to the ["How to work with dev containers in VSCode"](https://github.com/cds-snc/notification-api/wiki/Running-the-Dev-Containers/_edit#how-to-work-with-dev-containers-in-vscode) if you are unsure how to do this.
+Re-open / rebuild the project's container(s) in VSCode, refer to the ["How to work with dev containers in VSCode"](https://github.com/cds-snc/notification-api/wiki/Running-the-Dev-Containers#how-to-work-with-dev-containers-in-vscode) if you are unsure how to do this.
