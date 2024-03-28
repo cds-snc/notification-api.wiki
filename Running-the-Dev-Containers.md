@@ -213,3 +213,23 @@ Make sure you've built the static assets: `npm run build`
 
 
 Make sure that Tailwind CSS styles are compiled: `npm run tailwind`
+
+# Addressing seemingly irreconcilable issues with dev containers
+Occasionally you might run into problems with your dev containers that seem unsolvable. Everything looks correct but it doesn't make sense that the containers are malfunctioning. As a last resort you can prune existing Docker components and rebuild your containers from scratch.
+
+#### IMPORTANT: 
+> This will result in your existing database being destroyed. 
+> `TODO: Refer to this guide to back up your DB before you continue if you want to avoid setting up your accounts / data locally again`
+
+### Stop currently running containers
+```shell
+docker stop $(docker ps -a -q)
+```
+
+### Prune Docker images, containers, networks and volumes
+`--volumes` is optional but recommended unless you leverage volumes for specific use cases.
+```shell
+docker system prune --volumes
+```
+
+Re-open / rebuild the project's container(s) in VSCode, refer to the ["How to work with dev containers in VSCode"](https://github.com/cds-snc/notification-api/wiki/Running-the-Dev-Containers/_edit#how-to-work-with-dev-containers-in-vscode) if you are unsure how to do this.
