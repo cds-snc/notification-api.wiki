@@ -2,6 +2,7 @@
 - Add launch.json files to 1Password for each project
 - Flesh out the troubleshooting section 
 - Add a section on running and debugging the tests. (NOTIFY_ENVIRONMENT=[test|development])
+- Adapt the [Dump the staging DB](https://docs.google.com/document/d/14qJP8fIG9Qguh7FSsmCNzZ2Mik_z2WiQx6vpTpy1HY4/edit#heading=h.gk5f98cugaew) guide into a guide on backing up and restoring your DB when the nuclear option of destroying your containers and starting from scratch is necessary.
 
 # Prerequisites
 This wiki assumes you have completed the following prerequisite tasks.
