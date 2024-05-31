@@ -151,7 +151,7 @@ print_result = true
 	required = true
 ```
 
-> Note that we do not reference the `keywords` argument with `${}` like in the Shell example this is intentional as it is not permitted when passing
+> Note that we do not reference the `keywords` argument with `${}` like in the Shell example this is intentional as it is not permitted when passing arguments as python params.
 
 > Styling tip 
 We could leverage an inline-table for the argument here, but we need to inform the user what input is expected. Stuffing that into a one-liner will get messy,  so using a sub-table is more appropriate here.
@@ -182,17 +182,18 @@ Let's build upon the `search-csv` script task. We know that the user should inpu
 
 ```toml
 [tool.poe.tasks.search-csv]
-expr = """(
-	f'Search for keywords {search_terms} complete. Check scripts/searchresults.csv.'
-	if re.fullmatch(r'^([^,]+)(,[^,]+)*$', search_terms)
-	else f'Invalid search terms: {search_terms}. Please provide a comma separated list of keywords.'
-)"""
-imports = ["scripts.search_csv", "re"]
+    expr    = """(
+        scripts.search_csv.search_translation_strings(search_terms=keywords)
+        if re.fullmatch(r'^([^,]+)(,[^,]+)*$', keywords)
+        else f'Invalid search terms: {keywords}. Please provide a comma separated list of keywords.'
+    )"""
+    assert  = true
+    imports = ["scripts.search_csv", "re"]
 
-	[tool.poe.tasks.search-csv2.args.search_terms]
-		help = "Comma separated list of keywords to search by. e.g: user,service,contact"
-		options = ["-k", "--keywords"]
-		required = true
+        [tool.poe.tasks.search-csv.args.keywords]
+        help = "Comma separated list of keywords to search by. e.g: user,service,contact"
+        options = ["-k", "--keywords"]
+        required = true
 ```
 
 ## [Switch tasks](https://poethepoet.natn.io/tasks/task_types/switch.html) - `switch`
