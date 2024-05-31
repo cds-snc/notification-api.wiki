@@ -7,7 +7,7 @@ If you're not sure what to run, just call `poe` to get a list of available tasks
 
 # Defining tasks
 There are two main ways to define a task.
-## 1. As a fully quantified table
+## As a fully quantified table
 Full tables provide a more verbose and structured way of defining tasks. They are most appropriate when tasks are not simple one liners and require documentation or additional configuration, such as defining arguments that a user can pass to the task via CLI.
 
 ```toml
@@ -24,7 +24,7 @@ cmd  = "echo 'Hello ${username}'" # Use a shell-less subprocess to execute the c
 	required = true
 ```
 
-## 2. As keys in the `[tool.poe.tasks]` table
+## As keys in the `[tool.poe.tasks]` table
 Simple one liner tasks can be defined as keys under the `[tool.poe.tasks]` table. When a task is defined this way, i.e. without a task type specified, it defaults to running as a `cmd` task.
 
 ```toml
