@@ -15,7 +15,7 @@ const NotifyClient = require("notifications-node-client").NotifyClient;
 const app = express();
 const port = "8000";
 const notifyClient = new NotifyClient(
-  "https://api.staging.notification.cdssandbox.xyz/",
+  "https://api.staging.notification.cdssandbox.xyz",
   process.env.NOTIFY_API_KEY
 );
 
