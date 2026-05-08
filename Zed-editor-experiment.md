@@ -1,4 +1,4 @@
-# What is Zed?
+# Why Zed?
 Zed is dopest new editor from the devs that brought us the Atom editor back in the day. It's written entirely from the ground up using Rust and is snappy as hell.
 
 ****Pros:****
