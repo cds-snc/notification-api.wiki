@@ -20,11 +20,11 @@ Zed is dopest new editor from the devs that brought us the Atom editor back in t
 
 ## Zed <-> Colima
 1. Ensure the latest `docker compose` is installed
-```
+```sh
 brew install docker-compose
 ```
 2. Point the `DOCKER_HOST` to your Colima instance in `~/.zshrc`
-```
+```sh
 ➜ colima status
 ...
 INFO[0000] socket: unix:///Users/wbanks/.colima/default/docker.sock
@@ -39,7 +39,7 @@ export DOCKER_HOST="unix:///Users/wbanks/.colima/default/docker.sock"
 We haven't updated our `devcontainer.json` for quite some time and it uses some legacy vscode shorthand that Zed cannot parse. 
 
 Update the `"features":` section with fully quantified names:
-```
+```json
 "features": {
     "ghcr.io/devcontainers/features/docker-from-docker:1": {
         "moby": true
@@ -56,7 +56,7 @@ Additionally, Zed's port exposure is [limited to use of `appPort`](https://zed.d
 
 Near the top of `devcontainer.json` as a root element add `"appPort": [6011],`:
 
-```
+```json
 "workspaceFolder": "/workspace",
 "shutdownAction": "stopCompose",
 "appPort": [6011], <---
@@ -68,7 +68,7 @@ Near the top of `devcontainer.json` as a root element add `"appPort": [6011],`:
 ### docker-compose.yml
 Update the `services -> notify-api` node, and add:
 
-```
+```yml
 ports:
     - "6011:6011"
 ```
@@ -88,7 +88,7 @@ Zed uses [.zed/`tasks.json`](https://zed.dev/docs/tasks?highlight=tasks#tasks) p
 
 1. Create `.zed/tasks.json` at the root of the project
 2. Add the following tasks:
-```
+```json
 [
     {
         "label": "Python: Flask",
