@@ -1,15 +1,15 @@
-# Migrating to Zed
+# What is Zed?
 Zed is dopest new editor from the devs that brought us the Atom editor back in the day. It's written entirely from the ground up using Rust and is snappy as hell.
 
-Pros:
+****Pros:****
 - Rust, so it's bloody fast and doesn't eat your RAM (looking at you electron)
 - Supports Python OOTB with Ruff, basedpywrite, and poetry support with options to use other language servers (except for pylance because closed source M$)
 - Supports custom agents, MCP servers, and basically every LLM provider out there.
-- Copilot integration works
+- Copilot integration works & your own API keys for 
 - [Parallel agents](https://zed.dev/parallel-agents)
 - [Migrating settings from vscode](https://zed.dev/docs/migrate/vs-code) seems relatively straightforward
 
-Cons:
+****Cons:****
 - Devcontainer support is still in it's infancy. It works but it's clunky and missing built in features like `Rebuild & reopen in dev container` (this is manual, stop container elsewhere -> open project again in dev container minor but annoying) 
 - No Pylance, arguably the best Python language server at the moment but open source alternatives such as [ty](https://github.com/astral-sh/ty) from the makers of `Ruff` are making great progress.
 
