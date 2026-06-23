@@ -107,11 +107,11 @@ Add GET endpoint /service/<service_id>/template-usage-by-category that returns n
 
 | Metric | Median Delta |
 |---|---|
-| Prompt tokens | **-3.06%** |
-| Total tokens | **-13.38%** |
-| Completion tokens | **-94.78%** |
-| Duration | **-94.12%** |
-| Turns | **-95.35%** |
+| Prompt tokens | **-4.74%** |
+| Total tokens | **-3.18%** |
+| Completion tokens | **+9.12%** |
+| Duration | **+14.88%** |
+| Turns | **+18.60%** |
 
 
 # Conclusion
