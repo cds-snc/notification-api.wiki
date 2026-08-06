@@ -88,7 +88,23 @@ echo "$(git config user.email) $(cat ~/.ssh/id_ed25519.pub)" >> ~/.ssh/allowed_s
 git config --global gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
 ```
 
-Then jump to [Test your setup](#test-your-setup) below.
+### 🥼 Verify your SSH setup
+
+You're already using the recommended method (`gpg.format = ssh`) locally. The part people miss here is confirming the key is registered on GitHub specifically as a **Signing Key**, not just an **Authentication Key** - it's easy to have one without the other.
+
+1. First, you need to provide signing keys permissions to manage your public keys:
+   ```bash
+   gh auth refresh -h github.com -s admin:ssh_signing_key
+   ```
+   You will need to copy a confirmation code and paste it into a new browser's window once you hit `ENTER`.
+1. Check which SSH signing keys GitHub already has on file for you:
+   ```bash
+   gh api user/ssh_signing_keys -q '.[].title'
+   ```
+   If this comes back empty, GitHub has no signing key for you yet, even if you use SSH to push/pull every day.
+1. If your key isn't listed, add it: copy your public key (`pbcopy < ~/.ssh/id_ed25519.pub`), go to **GitHub.com → Settings → SSH and GPG keys → New SSH key**, and set **Key type** to **Signing Key** (see [Scenario A, Step 1](#step-1-add-your-ssh-key-to-github-as-a-signing-key) for the full walkthrough).
+
+Then continue to [Test with an empty commit](#test-with-an-empty-commit) below.
 
 ## Scenario B: Check your GPG setup
 
@@ -140,27 +156,9 @@ A valid local signature is not enough - GitHub only shows **Verified** if it alr
    ```
    Copy the full `-----BEGIN PGP PUBLIC KEY BLOCK-----` output, then in GitHub click **New GPG key** and paste it in.
 
-Then continue to [Test your setup](#test-your-setup).
+Then continue to [Test with an empty commit](#test-with-an-empty-commit).
 
-## Scenario C: Verify your SSH setup
-
-You're already using the recommended method (`gpg.format = ssh`) locally. The part people miss here is confirming the key is registered on GitHub specifically as a **Signing Key**, not just an **Authentication Key** - it's easy to have one without the other.
-
-1. First, you need to provide signing keys permissions to manage your public keys:
-   ```bash
-   gh auth refresh -h github.com -s admin:ssh_signing_key
-   ```
-   You will need to copy a confirmation code and paste it into a new browser's window once you hit `ENTER`.
-1. Check which SSH signing keys GitHub already has on file for you:
-   ```bash
-   gh api user/ssh_signing_keys -q '.[].title'
-   ```
-   If this comes back empty, GitHub has no signing key for you yet, even if you use SSH to push/pull every day.
-1. If your key isn't listed, add it: copy your public key (`pbcopy < ~/.ssh/id_ed25519.pub`), go to **GitHub.com → Settings → SSH and GPG keys → New SSH key**, and set **Key type** to **Signing Key** (see [Scenario A, Step 1](#step-1-add-your-ssh-key-to-github-as-a-signing-key) for the full walkthrough).
-
-Then continue to [Test your setup](#test-your-setup) below.
-
-## Test your setup
+## Test with an empty commit
 
 Run an empty test commit locally:
 
